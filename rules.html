@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Правила · Gran Turismo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+        }
+
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            padding: 70px 0 40px;
+        }
+        .crumb {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+        }
+        .crumb:hover { color: #E8C55A; }
+
+        h1 {
+            margin: 18px 0 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            letter-spacing: 3px;
+            color: #FFF6E0;
+            text-shadow:
+                0 0 4px rgba(255, 255, 255, 0.8),
+                0 0 18px rgba(232, 197, 90, 0.65),
+                0 0 44px rgba(123, 47, 190, 0.4);
+        }
+        .subtitle {
+            margin: 12px 0 0 2px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.7);
+        }
+
+        /* ---------- Оглавление ---------- */
+        .toc {
+            margin-top: 34px;
+            border: 1px solid rgba(232, 197, 90, 0.2);
+            background: rgba(20, 16, 10, 0.7);
+            padding: 20px 24px;
+        }
+        .toc h3 {
+            margin: 0 0 12px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            color: #E8C55A;
+        }
+        .toc a {
+            display: block;
+            padding: 4px 0;
+            font-size: 14px;
+            color: rgba(235, 235, 245, 0.75);
+            text-decoration: none;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+        .toc a:hover {
+            color: #F5DE9C;
+            padding-left: 6px;
+        }
+
+        /* ---------- Разделы ---------- */
+        section { margin-top: 56px; }
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .sec-head h2 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: #FFF6E0;
+            white-space: nowrap;
+        }
+        .sec-head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(232, 197, 90, 0.55), transparent);
+        }
+
+        .lead {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+        }
+        .lead + .lead { margin-top: 14px; }
+        .lead b { font-weight: 500; color: #FFF6E0; }
+
+        /* ---------- Пункты правил ---------- */
+        .rules-list { margin: 0; padding: 0; list-style: none; counter-reset: rule; }
+        .rules-list > li {
+            position: relative;
+            padding: 16px 18px 16px 58px;
+            margin: 0 0 12px;
+            border: 1px solid rgba(232, 197, 90, 0.14);
+            border-left: 2px solid rgba(232, 197, 90, 0.45);
+            background: rgba(20, 16, 10, 0.55);
+            counter-increment: rule;
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: rgba(235, 235, 245, 0.82);
+        }
+        .rules-list > li::before {
+            content: counter(rule, decimal-leading-zero);
+            position: absolute;
+            left: 16px;
+            top: 17px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            color: #E8C55A;
+        }
+        .rules-list b { font-weight: 500; color: #FFF6E0; }
+
+        /* Суровые пункты */
+        .rules-list > li.strict {
+            border-left: 2px solid #FF4F53;
+            background: rgba(255, 79, 83, 0.06);
+        }
+        .strict-mark {
+            display: inline-block;
+            margin-right: 6px;
+            color: #FF4F53;
+        }
+
+        /* Подпункты (А, Б, В...) */
+        .sublist { margin: 10px 0 0; padding-left: 22px; }
+        .sublist li { margin: 8px 0; }
+        .sublist b { font-weight: 500; color: #F5DE9C; }
+        .norm-or {
+            text-align: center;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 12.5px;
+            letter-spacing: 3px;
+            color: #F5DE9C;
+            margin: 6px 0;
+        }
+        .norm-variant {
+            text-align: center;
+            font-size: 15px;
+            color: #FFF6E0;
+            margin: 4px 0;
+        }
+
+
+
+        /* ---------- ВАЖНО-блок ---------- */
+        .important {
+            margin: 18px 0;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 79, 83, 0.4);
+            border-left: 3px solid #FF4F53;
+            background: rgba(255, 79, 83, 0.07);
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: rgba(235, 235, 245, 0.88);
+        }
+        .important b { font-weight: 500; color: #FFD9DA; }
+
+        /* ---------- Пример шапки поста ---------- */
+        .code-sample {
+            margin: 14px 0;
+            padding: 14px 18px;
+            border: 1px solid rgba(232, 197, 90, 0.25);
+            background: rgba(11, 12, 16, 0.9);
+            font-size: 14px;
+            line-height: 1.8;
+            color: #F5DE9C;
+            white-space: pre-line;
+        }
+
+        /* ---------- Таблица команд бота ---------- */
+        .bot-commands {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .bot-commands th {
+            text-align: left;
+            padding: 10px 14px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #E8C55A;
+            border-bottom: 1px solid rgba(232, 197, 90, 0.4);
+        }
+        .bot-commands td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(232, 197, 90, 0.12);
+            color: rgba(235, 235, 245, 0.82);
+            line-height: 1.6;
+            vertical-align: top;
+        }
+        .bot-commands td.cmd {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 12.5px;
+            color: #F5DE9C;
+            white-space: nowrap;
+        }
+
+        /* ---------- Кнопка наверх ---------- */
+        .to-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(232, 197, 90, 0.5);
+            background: rgba(11, 12, 16, 0.9);
+            color: #E8C55A;
+            font-size: 18px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .to-top:hover {
+            background: #E8C55A;
+            color: #0B0C10;
+        }
+
+        /* ---------- Подвал ---------- */
+        footer {
+            margin-top: 70px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(232, 197, 90, 0.15);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.4);
+        }
+        .updated {
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.45);
+        }
+
+        @media (max-width: 720px) {
+            h1 { font-size: 30px; }
+            .rules-list > li { padding-left: 46px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <a class="crumb" href="index.html">← НА КАРТУ</a>
+            <h1>Правила</h1>
+            <p class="subtitle">Прочти перед входом · соблюдение обязательно для всех</p>
+        </header>
+
+        <div class="toc">
+            <h3>СОДЕРЖАНИЕ</h3>
+            <a href="#general">Общие положения</a>
+            <a href="#chats">Беседы проекта</a>
+            <a href="#activity">Активность и норма</a>
+            <a href="#sanctions">Преды и санкции</a>
+            <a href="#gameplay">Игровой процесс</a>
+            <a href="#vr">Временные роли (ВР)</a>
+            <a href="#bot">Бот для заездов</a>
+        </div>
+
+        <!-- ================= ОБЩИЕ ПОЛОЖЕНИЯ ================= -->
+        <section id="general">
+            <div class="sec-head"><h2>ОБЩИЕ ПОЛОЖЕНИЯ</h2></div>
+            <ul class="rules-list">
+                <li class="strict"><span class="strict-mark">⚠</span><b>Панибратские отношения</b>, выходящие за рамки канона, будут немедленно пресекаться администрацией.</li>
+                <li><b>Конфликты</b> просим переносить в личные сообщения, либо обращаться к администрации за помощью в решении конфликта. Администрация оставляет за собой право прекратить ссоры методом исключения игрока из чата, пока он не будет готов к конструктивному диалогу.</li>
+                <li class="strict"><span class="strict-mark">⚠</span><b>Рейтинг ролевой — NC-21.</b> Вступая в проект, Вы подтверждаете, что осведомлены об этом, и ответственность за данное решение администрация не несёт.</li>
+                <li class="strict"><span class="strict-mark">⚠</span>В данном проекте <b>запрещён отыгрыш постельных сцен</b>. Просим переносить данные сцены в личную игру.</li>
+                <li class="strict"><span class="strict-mark">⚠</span>В данном проекте <b>запрещён реал</b>. Фотографии, голосовые сообщения и другая личная информация о Вас должна быть вынесена за пределы конференции. Для этого созданы дискорд-канал и чат в телеграмме. Там Вы можете спокойно делиться реалом между собой.</li>
+                <li class="strict"><span class="strict-mark">⚠</span><b>Пиар или реклама</b> других конференций среди участников беседы запрещены. За это будет вынесено предупреждение, приравненное к рекламе в беседе.</li>
+            </ul>
+        </section>
+
+        <!-- ================= БЕСЕДЫ ПРОЕКТА ================= -->
+        <section id="chats">
+            <div class="sec-head"><h2>БЕСЕДЫ ПРОЕКТА</h2></div>
+            <ul class="rules-list">
+                <li>В ролевой присутствует разделение на беседы:
+                    <ul class="sublist">
+                        <li><b>Ролевая беседа</b> — предназначена для отыгрыша СЮЖЕТНО ВАЖНЫХ веток, а также для отыгрыша Ваших личных сюжетов;</li>
+                        <li><b>Флуд-беседа</b> — для более неформального полуролевого общения. (Основная локация — общая база на территории района Тошима, однако, Вы можете отыгрывать и за её пределами);</li>
+                        <li><b>Новостная</b> — для новостей от администрации;</li>
+                        <li><b>Игровая (Gran мяу-мяу для игр)</b> — беседа, в которой проводятся заезды и бросаются дайсы, а также это место для оффтопного общения, дабы не мешать игре во флуд-беседе. В данной беседе запрещены какие-либо отыгрыши.</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="important">
+                <b>ВАЖНО!</b> Игра во флуд-беседе НЕ отражается на основном сюжете (но, по желанию, может учитываться в сюжете).
+            </div>
+            <ul class="rules-list" style="counter-reset: rule 6;">
+                <li>Во <b>флуд-беседе</b> можно продолжать начатую игру в другой реальный день, здесь нет закрепления «один игровой день = один реальный день». Администрация рекомендует играть таким образом не больше трёх реальных дней, а дальше уже переносить в ролевую беседу.</li>
+            </ul>
+            <ul class="rules-list" style="counter-reset: rule 11;">
+                <li>Весь <b>оффтоп</b> просим переносить в беседу для игр (Gran мяу-мяу для игр). Но без фанатизма. Если Ваш актив в чате для игр будет превышать актив во флуд-беседе, то администрация имеет право попросить Вас прикрыть оффтоп, либо выдать пред через Кая, если Вы проигнорируете просьбу.</li>
+            </ul>
+        </section>
+
+        <!-- ================= АКТИВНОСТЬ И НОРМА ================= -->
+        <section id="activity">
+            <div class="sec-head"><h2>АКТИВНОСТЬ И НОРМА</h2></div>
+            <ul class="rules-list" style="counter-reset: rule 6;">
+                <li><b>Выход из любого чата</b> без предупреждения и объяснения приравнивается к уходу из проекта. Как только Вы вышли из одного чата, Вы автоматически покинули проект.</li>
+            </ul>
+            <ul class="rules-list" style="counter-reset: rule 7;">
+                <li><b>Набор нормы</b> происходит двумя способами:
+                    <div class="norm-variant">2 000 (две тысячи) символов во флуде</div>
+                    <div class="norm-or">ИЛИ</div>
+                    <div class="norm-variant">2 поста в ролевой беседе.</div>
+                </li>
+                <li><b>Дедлайн</b> — ночь с воскресенья на понедельник в 00:00 по МСК. Если у Вас возникли проблемы, Вы всегда можете сообщить об этом администрации и попросить отсрочку, но не в последний момент.</li>
+                <li><b>Отсрочкой</b> считается взятый вовремя отпуск с согласия администрации, а также зафиксированный в соответствующем обсуждении. Отпуск берётся не только у Момои!</li>
+                <li>Если по каким-то причинам Вас нет больше <b>7 дней</b>, а администрация не была предупреждена о Вашем исчезновении, то Вы считаетсяe игроком, покинувшим проект, и Вас исключат. Проверка на последнее посещение происходит во флуд-беседе.</li>
+            </ul>
+        </section>
+
+        <!-- ================= ПРЕДЫ И САНКЦИИ ================= -->
+        <section id="sanctions">
+            <div class="sec-head"><h2>ПРЕДЫ И САНКЦИИ</h2></div>
+            <ul class="rules-list" style="counter-reset: rule 10;">
+                <li>За невыполнение нормы, а также за нарушение правил Вам будут выдаваться <b>преды</b>. После третьего преда следует исключение из проекта. Администрация имеет право не разъяснять причины исключения. Однако, мы стараемся идти навстречу игроку, если он захочет спокойно разобраться в ситуации. <b>За что можно получить пред:</b>
+                    <ul class="sublist">
+                        <li><b>А.</b> Норма не набрана (см. пункт 8). Отработка данного преда происходит путём набора двойной нормы к последующей проверке;</li>
+                        <li><b>Б.</b> Количество символов оффтопа превысило суммарное количество символов ролевой и флуд-беседы в 2 и более раза. Отработка данного преда происходит путём хорошего поведения в течении двух последующих недель;</li>
+                        <li><b>В.</b> Конфликтное поведение, в частности, оскорбления и переход на личности. Отработка данного преда рассматривается в частном порядке;</li>
+                        <li><b>Г.</b> Игнорирование слов администрации [Император]. Во избежание получения данного преда рекомендуется ознакомиться со списком администрации в шапке группы.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ================= ИГРОВОЙ ПРОЦЕСС ================= -->
+        <section id="gameplay">
+            <div class="sec-head"><h2>ИГРОВОЙ ПРОЦЕСС</h2></div>
+            <ul class="rules-list" style="counter-reset: rule 0;">
+                <li><b>Оформление постов.</b> В ролевой беседе рекомендуется использование «шапок» постов, где Вы пишите:
+                    <div class="code-sample">Имя Вашего персонажа | имя персонажа Вашего соигрока
+#по_желанию_название_вашей_ветки</div>
+                    <b>НО</b> важно учесть, что в конференции имеется сюжет, посты к которому в ролевой беседе отмечаются тегом <b>#сюжет</b>, чтобы все заинтересованные в сюжете люди смогли без проблем отыскать все ключевые события.
+                </li>
+                <li><b>Урон и причинение вреда персонажам.</b> Ранить и наносить какие-либо увечья другим игрокам разрешено СТРОГО по согласию и договорённости всех сторон. В случае, если Вам приписывают ранение, которое как-либо нарушает Вам Вашу игру, Вы можете обратиться за помощью к администрации и непосредственно к самому соигроку, попросив его переписать свои действия.</li>
+                <li class="strict"><span class="strict-mark">⚠</span><b>Посты, написанные через ИИ, не приветствуются</b> в данном проекте. Вы пришли играть с другими людьми, а не просто занимать роль.</li>
+            </ul>
+        </section>
+
+        <!-- ================= ВРЕМЕННЫЕ РОЛИ ================= -->
+        <section id="vr">
+            <div class="sec-head"><h2>ВРЕМЕННЫЕ РОЛИ (ВР)</h2></div>
+            <p class="lead">
+                <b>ВР</b> — это возможность взять на себя роль другого (свободного) персонажа
+                на ограниченный промежуток времени, заранее предупредив о своём желании
+                администрацию.
+            </p>
+            <ul class="rules-list" style="counter-reset: rule;">
+                <li>В течении ВР за человеком закрепляется его <b>основная роль</b>, что позволяет не потерять прогресс развития героя.</li>
+                <li>Если за время нахождения на ВР игрок принимает решение полноценно <b>остаться на данной роли</b>, он должен сообщить об этом одному из администраторов, после чего перенести анкету из обсуждения с ВР в обсуждение с основными анкетами.</li>
+                <li>Максимальное время, на которое можно взять ВР — <b>две недели</b>. Увеличить данное время нельзя. По истечении срока игрок обязан вернуться на основную роль или остаться на понравившейся.</li>
+                <li>ВР нельзя оформлять чаще, чем <b>раз в месяц</b>.</li>
+                <li>На время ВР Вы можете выбрать <b>любую банду</b>, даже если набор туда закрыт.</li>
+            </ul>
+        </section>
+
+        <!-- ================= БОТ ДЛЯ ЗАЕЗДОВ ================= -->
+        <section id="bot">
+            <div class="sec-head"><h2>БОТ ДЛЯ ЗАЕЗДОВ</h2></div>
+
+            <p class="lead"><b>Регистрация в боте:</b> напишите команду «/гоночное имя ____», где написание самого имени важно! Далее бот предложит выбрать банду, для этого надо написать: «/банда север-юг-запад».</p>
+            <p class="lead">Поздравляем, Вы успешно зарегистрировались в базе данных!</p>
+
+            <p class="lead" style="margin-top: 20px;"><b>Как начать заезд:</b></p>
+            <ul class="rules-list" style="counter-reset: rule;">
+                <li>Чтобы начать заезд с человеком, можно ответить на его сообщение пересылом, написав <b>«/заезд»</b>;</li>
+                <li>Также можно прописать <b>«/заезд»</b> с упоминанием второго гонщика через @;</li>
+                <li>В начале заезда каждый гонщик пишет <b>«/перв»</b> для определения очерёдности хода во время заезда — бот сравнит ваши выпавшие числа, и первым ходит тот, у кого значение больше;</li>
+                <li>Во время заезда для хода Вы должны будете писать просто <b>«к»</b> или <b>«К»</b>, без любой приписки.</li>
+            </ul>
+
+            <p class="lead" style="margin-top: 20px;"><b>Команды бота:</b></p>
+            <table class="bot-commands">
+                <tr>
+                    <th>КОМАНДА</th>
+                    <th>ЧТО ДЕЛАЕТ</th>
+                </tr>
+                <tr>
+                    <td class="cmd">/профиль</td>
+                    <td>Показывает личную статистику гонщика</td>
+                </tr>
+                <tr>
+                    <td class="cmd">/север-юг-запад</td>
+                    <td>Показывает статистику банды и топ-лист внутри выбранной банды</td>
+                </tr>
+                <tr>
+                    <td class="cmd">/банды</td>
+                    <td>Показывает статистику между бандами</td>
+                </tr>
+                <tr>
+                    <td class="cmd">/лимит</td>
+                    <td>Показывает количество доступных заездов на текущий день</td>
+                </tr>
+            </table>
+
+            <p class="lead" style="margin-top: 20px;"><b>Доступные игры через других ботов:</b> !крокодил, !кн, !сапер, !мафия</p>
+        </section>
+
+        <footer>
+            GRAN TURISMO · ПРАВИЛА
+            <div class="updated">Последнее обновление: 19.11.2026</div>
+        </footer>
+
+    </div>
+
+    <a class="to-top" href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">↑</a>
+</body>
+</html>

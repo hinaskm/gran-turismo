@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+    <title>Gran Turismo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAHk0lEQVR42pWWyW+dWRHFT93hm97o5+HZsWOSOHSGHtQEeqJRJCSkXrBkifgHWbJBCHqDgG41EiIg1Okhgx3H8fzmb7hDFQtHAnXcormrWt3frTrnqC796qe/WLsy/OyPnywtD/I8f7737OT4BIIYgtE2bedIEL3nhhGFWQCA8N0P7WCNEY2yw431w+cvlCaJSPNs5fpGsdGqbVnNZ815HRchlkE8uBEJ8n8A7iRbRCQiMQRtDEcefG9t/fXNys6nk5GbVFxJnAcJLEE4QhhoRIIIfyeAERERAaC0FtDw3la6mRxOnvrSUUCYBQSABSIQkshEBE0ShTRJ5P85L/OfXpQavL4aO/X4YCyeEREDkwIMAYjMACmjiBQlpCxLFPYkgTmCvl2YlwAiyjbS2s/4gMFMBgCJgDQ1TWNN0ltb1VHrTLtYTfanAARMlsgoJcRN5CCk6FsAAtMzQiFMBIAoUCSBQEcw3b1717TT3c/3pmeTtJU0cx/rCAZEBEKAIlWsFvV5E1wg+iaDbptNlSi7rEQEBAgIhEQ6/bzV7jlHHH3M6nrhuJZYR66iCImHOGYWIhCUIpW208XJ4tVBKQC6qyECvlCCIuLw6tLtO3dEzHRxOpdxANuWISuIgkgIAmGlYSwpQ6K4WlTO1WQJrxjYqFzrlELFyhCR4hCSPNV26V9fflWWszRNxVNYRIM8MW29VIVuw3VEEIkMwNdubThc6g+9VdMnhy+evrDWXtjyJcB2TPRRAgnAHPLldq+7evRo31WVSRJXeVWYfLnb7gyD1C6ojFoCcU0TfSRFcrrwwfe3V493T7wLr0gAQylkIaQpBk67WZH1jh7tU8bZcq5yrfPUFrkYPYpnNk1M0ZaIZjLmqtEBiNxut1ztppOjpw8eSiCtzH8/H4CRGJUlbgSMrNOejE50H6ZdJL1WutRR1ja1C2VTcMB52YPvSnnv3r3DJ7tUnjD0Q9vbJfX88V6a5dW4fFVkA1Iqk2ZUFYO+qysxKum1JTMOKp7MMFrcXc/X9Qzed3oQ0HonLm8nmzfeP/rk91kSO7FytnV4Mq3PPdRlQQul791YaxXrjRuHhEye16VrT2Y7HWTsy7q+/8aHbXdwfPBCdCJMZYj5WdW6mjaUB1dmvlwLOCoMyF2aZj0sejpXxuTpejHc3qmq2e04+fmOtEy4Pkze+/CHd995e/fxXgzOiG/nhoAHkysn540KNpf5n8/0w3zZOufHjYRLEHpZuvm69dXs+s7tkJg1M99Om+2VYnVjY23zxt40UpGWaadK10cnpzkWC/Q/+ujd+7c2RNuHX3yRJrpM2pGUG824vgRAr6krvbttsur29bdObTktp2XVvGPkjb6tq/O3fnJ/fwpQfOP7G7lvPv7dx5+dubzIRKtHRye2lHRleZJaTXbyz/3mRXNJ0IhQHzXR+tHSSWt9ecTHKrVVGGXVeFInjx+fXNvZ+vH91+Zl/ds/PPjN7vS8qpiFIxur+2mRZ/1e1pk83Q/ekSIJ8o0mDCnyE2966uDF3nY/hehEwgjZUzNcM+d/331EV9t//fXHnz74eu/oNE1M0U6gFDtmHxrht6/+qBm7T0//hgiJcsmIbttNCHSHitWOHpIqWqJNEFHQ65WbjGcH1UhrSq3J8oSMgoJEiSGyDwbZzrX3nzz6x/TkVKaKm0v2j17RXRDEoej3fNOoNCqdGqtAnA1uXtt6r5kdk22SLBMCIBwjmLROtE1YcPDsUX22oKgBiL8kB3pFdy+q6mwa66BTxa6JHobNih50OkvE9vjgiS2sVtbaIiv6WdElY6uyiU1Ybi8rrV2opSEJeCmyAPKyGbptNwGQgim0n0cyUAWplHShkCJJcpvk1XycDNKs1UaAdw4hEvTW5nB37zkiyrMFNxxGDBKdX9xK7IVLQKBXdJcAjnAKtqXgwAuJtVCttq9fPf76aHE0768vdTuFHzcK+ODNtwf9lUXjXDmbTxfVrCaIBAqzqDKlWiBLlJDKSVmSRvSq6V5Y64NbZkHiDSlD4oQjnx+OKBAiBYeV6ytXb65tbW0GKmpilfhHj58abbJ2wkzu0IGhCqUzDRAJICALCOll6lqNX/4sXbqK/Rm7CkhIZ8SNEBM0oOAXzfxFKZlRLbOxseTddDQdtfp53sv8PM6+nosXEExLq0QJCxlFGuLBFesWd969ZTd36C/PvFJqMQU7EoYdaPGQIKSgjI7Bz/dn47N5SVzNfAhcntfnX03GX07AF5sXuqCLQqKIQLyIE6OAWSnPJvHOQH9+GnWGSEQ1wjmbnnVnjQiIBVpF4sX+eDdW9cibVPlRAJOyBBGJSFa0HiTsIgB4liBEBIIemu5sIde29Ztraj2nM40YqYGIQxiHl/8CRXThO6W4ikopLlknGgQJQqTMkh5st1RLB2OUhkThKYMhLHpoupWT1Y6qW3yzra/37eqmzTt6wagZRPTyCyQAiCAQCAjMUCDSST+xK0oiK8LK5pW5d0oriJAglgwhvaK7kcky/eCm/tNxcAFDjVvLemfDpJkaO2ZDOlHKkFKKiMBkWjofFGmnlawatIJobQdtZ3VHt2wnXVSlsUn0HiAI/g0uc3SkcHz12AAAAABJRU5ErkJggg==">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet" />
+    <link href="maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/cards.css">
+    <script src="maplibre-gl.js"></script>
+
+    <style>
+        body { margin: 0; padding: 0; background: #0B0C10; }
+        #map {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+        }
+        /* Маска только на отрисовку карты: контролы и атрибуция остаются целыми */
+        #map canvas {
+            -webkit-mask-image: linear-gradient(180deg,
+                transparent 0%, black 90px);
+            mask-image: linear-gradient(180deg,
+                transparent 0%, black 90px);
+        }
+
+        /* Дымка сверху: тёмное поле тает в карту */
+        #ui-top {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 150px;
+            z-index: 5;
+            pointer-events: none;
+            background: linear-gradient(to bottom,
+                rgba(8, 9, 14, 1) 0%,
+                rgba(8, 9, 14, 0.75) 45%,
+                rgba(8, 9, 14, 0) 100%);
+        }
+
+        /* Нижняя чёрная полоса: «пол экрана» + атрибуция */
+        #ui-bottom {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            height: 22px;
+            background: #08090E;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+        }
+        .attrib {
+            font-family: 'Jura', sans-serif;
+            font-size: 9px;
+            color: rgba(235, 235, 245, 0.35);
+        }
+        .attrib a {
+            color: rgba(235, 235, 245, 0.5);
+            text-decoration: none;
+        }
+        .attrib a:hover {
+            color: rgba(235, 235, 245, 0.8);
+        }
+
+        .gt-popup { z-index: 50; }
+.gt-popup {
+    z-index: 9999; /* максимально высокий приоритет */
+}
+
+        /* Всплывающее окно места */
+        .gt-popup .maplibregl-popup-content {
+            position: relative;
+            background: #3F4247;
+            color: #EDEDF2;
+            border-radius: 0;
+            padding: 10px 20px 11px 16px;
+            box-shadow: none;
+            font-family: 'Jura', sans-serif;
+            min-width: 150px;
+        }
+        .gt-popup .maplibregl-popup-tip { display: none; }
+
+/* Скобка слева: единая вертикальная линия вместо двух горизонтальных */
+.gt-popup .maplibregl-popup-content::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: #EDEDF2;
+}
+
+
+/* Усик: горизонтальный участок — от скобки до изгиба */
+.pop-lead {
+    position: absolute;
+    right: calc(100% + 9px);
+    top: 50%;
+    margin-top: -0.75px;
+    width: 24px;
+    height: 1.5px;
+    background: #EDEDF2;
+}
+
+/* Усик: наклонный участок — от изгиба к точке */
+.pop-lead::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    margin-top: -0.75px;
+    width: 22px;
+    height: 1.5px;
+    background: #EDEDF2;
+    transform-origin: 100% 50%;
+    transform: rotate(-39.5deg);
+}
+
+
+        .pop-name {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .pop-more {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #9FB6D9;
+            text-decoration: none;
+            border-bottom: 1px dashed #9FB6D9;
+        }
+        .pop-more:hover { color: #EDEDF2; border-bottom-color: #EDEDF2; }
+
+        /* Шапка поверх карты */
+        #ui-header {
+            position: absolute;
+            top: 26px;
+            left: 30px;
+            z-index: 10;
+            pointer-events: none;
+            user-select: none;
+            background: linear-gradient(180deg,
+                rgba(8, 9, 14, 0.55) 0%,
+                rgba(8, 9, 14, 0.30) 55%,
+                rgba(8, 9, 14, 0) 100%);
+        }
+
+        #roleplay-title {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 38px;
+            letter-spacing: 4px;
+            color: #FFE9F2;
+            text-shadow:
+                0 0 4px rgba(255, 255, 255, 0.9),
+                0 0 11px rgba(255, 79, 163, 0.9),
+                0 0 24px rgba(255, 79, 163, 0.65),
+                0 0 48px rgba(255, 79, 163, 0.45),
+                0 0 90px rgba(79, 195, 255, 0.35);
+            animation: neon-flicker 7s infinite;
+        }
+        #roleplay-motto {
+            margin: 10px 0 0 2px;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+            font-size: 15px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            line-height: 1.5;
+            color: rgba(235, 235, 245, 0.78);
+        }
+
+        /* Редкое подмаргивание неоновой лампы */
+        @keyframes neon-flicker {
+            0%, 100% { opacity: 1; }
+            19%  { opacity: 1; }
+            20%  { opacity: 0.45; }
+            20.5%{ opacity: 1; }
+            71%  { opacity: 1; }
+            71.5%{ opacity: 0.5; }
+            72%  { opacity: 1; }
+        }
+
+        /* Телефон: девиз переносится как обычно */
+        @media (max-width: 640px) {
+            #roleplay-motto {
+                white-space: normal;
+                max-width: 90vw;
+            }
+        }
+        /* ---------- Лента хроники ---------- */
+        #timeline {
+            position: absolute;
+            left: 0; right: 0; bottom: 22px;   /* стоит на чёрной полосе */
+            z-index: 10;
+            padding: 8px 30px 10px;
+            background: linear-gradient(to top,
+                rgba(8, 9, 14, 1) 0%,
+                rgba(8, 9, 14, 0.96) 75%,
+                rgba(8, 9, 14, 0) 100%);
+        }
+
+        #timeline-title {
+            margin: 0 0 6px 2px;
+            font-family: 'Jura', sans-serif;
+            font-weight: 500;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: rgba(235, 235, 245, 0.55);
+        }
+        .timeline-track {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 79, 163, 0.5) transparent;
+        }
+.tl-card {
+    flex: 0 0 320px;
+    height: 250px;           /* было 250px — карточки теперь растут по содержимому */
+    overflow: hidden;       
+    box-sizing: border-box;
+    background: rgba(10, 12, 18, 0.92);
+    border: 1px solid rgba(235, 235, 245, 0.16);
+    border-left: 3px solid var(--accent, #FF4FA3);
+    padding: 8px 12px 10px;
+    user-select: none;
+}
+
+        .tl-date {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--accent, #FF4FA3);
+        }
+        .tl-title {
+            margin: 2px 0 6px;
+            font-family: 'Jura', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1.25;
+            color: #EDEDF2;
+        }
+        .tl-label {
+            margin: 5px 0 3px;
+            font-family: 'Jura', sans-serif;
+            font-size: 8.5px;
+            letter-spacing: 2.5px;
+            color: rgba(235, 235, 245, 0.4);
+        }
+        .tl-itogi {
+            margin: 0;
+            padding-left: 12px;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+            font-size: 11.5px;
+            line-height: 1.3;
+            color: rgba(235, 235, 245, 0.75);
+        }
+        .tl-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+        .tl-badge {
+            font-family: 'Jura', sans-serif;
+            font-weight: 500;
+            font-size: 9px;
+            letter-spacing: 0.5px;
+            padding: 1px 7px;
+            border: 1px solid;
+            white-space: nowrap;
+        }
+.tl-card--year {
+    flex: 0 0 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: dashed;
+    border-color: rgba(235, 235, 245, 0.35);
+    border-left: 3px solid rgba(235, 235, 245, 0.35);
+    background: transparent;
+}
+
+
+
+/* Телефон: лента ниже и компактнее */
+        @media (max-width: 640px) {
+            #timeline { padding: 6px 14px 8px; bottom: 16px; }
+            .tl-card { flex: 0 0 240px; height: 250px; }
+            .tl-card--wide { flex: 0 0 300px; }
+            .tl-title { font-size: 11.5px; }
+
+        }
+        /* Телефон: шапка просторнее, девиз в две строки */
+        @media (max-width: 640px) {
+            #ui-header {
+                padding: 18px 16px 10px;
+            }
+            #roleplay-title {
+                font-size: 34px;
+            }
+            #roleplay-motto {
+                font-size: 12.5px;
+                line-height: 1.5;
+            }
+
+
+        }
+        /* Наведение на карточку события */
+        .tl-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+        }
+        .tl-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent, #FF4FA3);
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.6),
+                        0 0 12px color-mix(in srgb, var(--accent, #FF4FA3) 45%, transparent);
+        }
+        .tl-card:hover .tl-date { text-shadow: 0 0 8px var(--accent, #FF4FA3); }
+ 
+    /* Крупное событие: шире обычной */
+        .tl-card--wide { flex: 0 0 460px; }
+
+        /* Кнопка меню */
+        #menu-btn {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 30;
+            width: 42px;
+            height: 42px;
+            background: rgba(10, 12, 18, 0.85);
+            border: 1px solid rgba(235, 235, 245, 0.25);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: border-color 0.25s ease;
+        }
+        #menu-btn span {
+            display: block;
+            width: 20px;
+            height: 1.5px;
+            background: #EDEDF2;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        #menu-btn:hover { border-color: #FF4FA3; }
+        #menu-btn:hover span { background: #FF4FA3; }
+        /* Превращение в крестик при открытом меню */
+        body.menu-open #menu-btn span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        body.menu-open #menu-btn span:nth-child(2) { opacity: 0; }
+        body.menu-open #menu-btn span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+
+        /* Затемнение */
+        #menu-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 38;
+            background: rgba(4, 5, 9, 0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        body.menu-open #menu-backdrop { opacity: 1; pointer-events: auto; }
+
+        /* Панель */
+        #menu-panel {
+            position: fixed;
+            top: 0; right: 0; bottom: 0;
+            z-index: 40;
+            width: 320px;
+            max-width: 86vw;
+            background: #08090E;
+            border-left: 1px solid rgba(235, 235, 245, 0.18);
+            padding: 64px 28px 28px;
+            transform: translateX(100%);
+            transition: transform 0.35s ease;
+            overflow-y: auto;
+        }
+        body.menu-open #menu-panel { transform: translateX(0); }
+
+        .menu-head {
+            font-family: 'Jura', sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: rgba(235, 235, 245, 0.45);
+            margin-bottom: 22px;
+        }
+        .menu-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 10px 2px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 1px;
+            color: #EDEDF2;
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .menu-link:hover { color: #FF4FA3; border-left-color: #FF4FA3; }
+
+        .menu-arrow {
+            float: right;
+            color: rgba(235, 235, 245, 0.5);
+            transition: transform 0.3s ease;
+        }
+        body.menu-open-bands .menu-arrow { transform: rotate(180deg); }
+
+        .menu-sub {
+            display: none;
+            padding: 2px 0 6px 14px;
+        }
+        body.menu-open-bands .menu-sub { display: block; }
+        .menu-sublink {
+            display: block;
+            padding: 7px 2px;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+            font-size: 13.5px;
+            letter-spacing: 0.5px;
+            color: rgba(235, 235, 245, 0.75);
+            text-decoration: none;
+        }
+        .menu-sublink:hover { color: #FF4FA3; }
+        .menu-soon {
+            color: rgba(235, 235, 245, 0.3);
+            cursor: default;
+        }
+        .menu-soon:hover { color: rgba(235, 235, 245, 0.3); }
+
+    </style>
+
+</head>
+
+<body>
+    <div id="map"></div>
+    <div id="ui-top"></div>
+    <div id="ui-bottom">
+        <span class="attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank">CARTO</a></span>
+    </div>
+
+    <div id="ui-header">
+        <h1 id="roleplay-title">Gran Turismo</h1>
+        <p id="roleplay-motto">Здесь каждый вопрос решается заездом: победитель пишет условия, проигравшим остаётся им следовать.</p>
+    </div>
+
+    <div id="timeline">
+        <h2 id="timeline-title">ХРОНИКА СЕЗОНА</h2>
+        <div class="timeline-track">
+
+            <article class="tl-card" style="--accent: #FF4F53;" data-lat="35.6938" data-lon="139.7036">
+                <div class="tl-date">15.06</div>
+                <h3 class="tl-title">Заезд Стрикс × Acidose. Погоня</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Стрикс избежал задержания и пропал — Запад объявил его предателем.</li>
+                    <li>Acidose ранен огнестрельным в ногу и задержан до судебного разбирательства.</li>
+                    <li>Между Севером и Западом — напряжённые отношения.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-strix">Стрикс · Итоши Рин</span>
+                    <span class="tl-badge b-acidose">Acidose · Хара Казуя</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #4FC3FF;"
+             data-lat="35.7295" data-lon="139.7160">
+                <div class="tl-date">24.06</div>
+                <h3 class="tl-title">Покер на базе «Полярной звезды»</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Конфликт между участниками.</li>
+                    <li>Раскрыта вторая личность Красного дракона — Аки Мейнагоро.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-akki">Красный дракон · Аки Мейнагоро</span>
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #FF9A3C;"
+             data-lat="35.6072" data-lon="139.7260">
+                <div class="tl-date">25.06</div>
+                <h3 class="tl-title">Казино: контракт Ямазаки</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Аки Мейнагоро предложил Ямазаки игру и контракт.</li>
+                    <li>Ямазаки подписал: 100 000 $ долга или отработка поручениями.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-akki-2">Красный дракон · вторая личность</span>
+                    <span class="tl-badge b-yamazaki">Ямазаки · гонщик Юга</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #FF4FA3;"
+             data-lat="35.6072" data-lon="139.7260">
+                <div class="tl-date">28.06</div>
+                <h3 class="tl-title">Казино с Rainbow. Вечер на базе Севера</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Конфликт между участниками.</li>
+                    <li>Rainbow оказался должен северному спонсору.</li>
+                    <li>Вернулась первая личность Красного дракона.</li>
+                    <li>Конфликт с Белой Юстицией улажен — она узнала секрет.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-akki">Красный дракон · Аки Мейнагоро</span>
+                    <span class="tl-badge b-rainbow">Rainbow · Ниджимура Шузо</span>
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                </div>
+            </article>
+            <article class="tl-card" style="--accent: #F2A7C3;" data-lat="35.6595" data-lon="139.7016">
+                <div class="tl-date">19.07</div>
+                <h3 class="tl-title">Союз P10GY × Rainbow</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>P10GY по своей инициативе вышел на Rainbow и предложил союз. Тот отнёсся к идее скептически.</li>
+                    <li>P10GY предоставил запись разговора с Psychedelic: глава Юга готов идти по головам ради господства над всеми районами.</li>
+                    <li>P10GY и Rainbow заключили союз против главы Юга.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-p10gy">P10GY · Итоши Саэ</span>
+                    <span class="tl-badge b-rainbow">Rainbow · Ниджимура Шузо</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #FF4F53;"
+             data-lat="35.6580" data-lon="139.7340">
+                <div class="tl-date">19.08</div>
+                <h3 class="tl-title">Разговор Psychedelic и Rainbow. Трещина в Фениксах</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Psychedelic на съезде банд предложил решить весь спор заездами на три.</li>
+                    <li>Psychedelic настаивал на победе Юга любой ценой — Rainbow не принял принцип «цель оправдывает средства».</li>
+                    <li>Между главой Фениксов и его заместителем обострился конфликт.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-rainbow">Rainbow · Ниджимура Шузо</span>
+                    <span class="tl-badge b-psy">Psychedelic · Мацуда Кудо</span>
+                </div>
+            </article>
+
+            <article class="tl-card tl-card--wide" style="--accent: #FF6B6B; border-image: linear-gradient(90deg, #FF6B6B, #6A0DAD, #0984e3, #00FF7F, #FFD100) 1; border-left-width: 3px;"
+             data-lat="35.6895" data-lon="139.6917">
+                <div class="tl-date">20.08</div>
+                <h3 class="tl-title">День заездов: три этапа</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>1 этап: Рассвет (Север), Ики (Запад) и Rainbow (Юг) — победил Юг, Rainbow забрал машины проигравших.</li>
+                    <li>2 этап: Белая Юстиция (Север), Жалящая пчела (Запад) и Psychedelic (Юг) — победила Жалящая пчела.</li>
+                    <li>Финал: Rainbow против Жалящей пчелы — победил Rainbow.</li>
+                    <li>Юг мог продиктовать правила, по которым решится конфликт Севера и Запада.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-rainbow">Rainbow · Ниджимура Шузо</span>
+                    <span class="tl-badge b-psy">Psychedelic · Мацуда Кудо</span>
+                    <span class="tl-badge b-rassvet">Рассвет · Кисе Рёта</span>
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                    <span class="tl-badge b-pchela">Жалящая пчела · Мегуми Банджи</span>
+                    <span class="tl-badge b-iki">Ики · Кьетиро Кен</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #32CD32;"
+             data-lat="35.6420" data-lon="139.7130">
+                <div class="tl-date">20.08</div>
+                <h3 class="tl-title">Подрыв базы Шаманов</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Базу Шаманов подорвали неизвестные в форме северных — параллельно с заездами.</li>
+                    <li>Задержавшийся на базе Гепард (Запад) увидел лицо одного из подрывников.</li>
+                    <li>У Шаманов есть свидетель, способный опознать нападавшего.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-gepard">Гепард · Коске Кен</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #1E90FF;"
+             data-lat="35.7101" data-lon="139.8107">
+                <div class="tl-date">21.08</div>
+                <h3 class="tl-title">Свидетель и поиски. Доверие Запада к Северу</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Гепард рассказал в чате западных, что видел лицо подрывника.</li>
+                    <li>Жалящая пчела передала информацию Белой Юстиции на смотровой площадке.</li>
+                    <li>Белая Юстиция с Красным драконом ищет фотографию по описанию, уверенная в непричастности Севера.</li>
+                    <li>Запад решил защищать Гепарда.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-gepard">Гепард · Коске Кен</span>
+                    <span class="tl-badge b-pchela">Жалящая пчела · Мегуми Банджи</span>
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                    <span class="tl-badge b-akki">Красный дракон · Аки Мейнагоро</span>
+                </div>
+            </article>
+            <article class="tl-card" style="--accent: #7FC8FF;" data-lat="35.6805" data-lon="139.7402">
+                <div class="tl-date">16.09</div>
+                <h3 class="tl-title">Щедрость Белой Юстиции</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Белая Юстиция внесла за Acidose штраф и вытащила его из-под заключения — официально «чтобы Запад был должен Северу», на деле из дружбы с шаманом.</li>
+                    <li>Acidose освобождён и проходит лечение: во время погони ему прострелили ногу.</li>
+                    <li>Psychedelic следит за Западом, но среди северных у него нет своих людей — альянс для него вслепую.</li>
+                    <li>Через крысу среди Шаманов Кудо узнал о наличии свидетеля.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-acidose">Acidose · Хара Казуя</span>
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                    <span class="tl-badge b-psy">Psychedelic · Мацуда Кудо</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #FF5A5A;" data-lat="35.6600" data-lon="139.7000">
+                <div class="tl-date">29.09</div>
+                <h3 class="tl-title">Тихая война Psychedelic</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Люди Psychedelic попытались добраться до Гепарда — нападающих поймали, свидетель Запада спасён, но Гепард попал в больницу с незначительными ранами.</li>
+                    <li>Ямазаки получил приказ устранить Rainbow — тому подрезали тормоза, Rainbow в больнице.</li>
+                    <li>P10GY вынужденно покидает Японию и уезжает в Испанию.</li>
+                    <li>Среди Фениксов всё сильнее разгорается внутренний конфликт.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-psy">Psychedelic · Мацуда Кудо</span>
+                    <span class="tl-badge b-rainbow">Rainbow · Ниджимура Шузо</span>
+                    <span class="tl-badge b-yamazaki">Ямазаки · гонщик Юга</span>
+                    <span class="tl-badge b-p10gy">P10GY · Итоши Саэ</span>
+                    <span class="tl-badge b-gepard">Гепард · Коске Кен</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #4FC3FF;" data-lat="35.6710" data-lon="139.7180">
+                <div class="tl-date">01.10</div>
+                <h3 class="tl-title">Суд над Psychedelic</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Белая Юстиция и Красный дракон собрали доказательства против Psychedelic и подали в суд.</li>
+                    <li>Psychedelic отстранён от главы Юга и осуждён за свои преступления.</li>
+                    <li>На Западе сменён глава, не уберёгший банду, — новым стал Серая жестокость.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                    <span class="tl-badge b-akki">Красный дракон · Аки Мейнагоро</span>
+                    <span class="tl-badge b-psy">Psychedelic · Мацуда Кудо</span>
+                    <span class="tl-badge b-haizaki">Серая жестокость · Хайзаки Шого</span>
+                </div>
+            </article>
+
+            <article class="tl-card tl-card--year"><div class="tl-date">НОВЫЙ ГОД</div></article>
+
+            <article class="tl-card" style="--accent: #8F8F60;" data-lat="35.7278" data-lon="139.6351">
+                <div class="tl-date">03.03</div>
+                <h3 class="tl-title">Находка на свалке</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Во время ремонта базы Серая жестокость нашёл на свалке Гепарда, пропавшего неделю назад. Он мёртв.</li>
+                    <li>Западные поспешно и неумело перенесли тело подальше от базы.</li>
+                    <li>Серая жестокость оставил следы на теле убитого.</li>
+                    <li>Никто не понимает, что произошло.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-gepard">Гепард · Коске Кен</span>
+                    <span class="tl-badge b-haizaki">Серая жестокость · Хайзаки Шого</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #C8363B;" data-lat="35.5864" data-lon="139.7330">
+                <div class="tl-date">10.03</div>
+                <h3 class="tl-title">Распятый Ямазаки</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Утром на стене напротив базы Фениксов нашли распятого Ямазаки с посланием гонщикам. Он мёртв.</li>
+                    <li>Белая Юстиция и P10GY независимо поняли, кто может быть следующей целью убийцы — и кто подозреваемый в убийствах.</li>
+                    <li>В городе второй труп, все обеспокоены.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-yamazaki">Ямазаки · гонщик Юга</span>
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                    <span class="tl-badge b-p10gy">P10GY · Итоши Саэ</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #1E90FF;" data-lat="35.6500" data-lon="139.7100">
+                <div class="tl-date">20.03</div>
+                <h3 class="tl-title">Погоня за тайным союзом</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Белая Юстиция и P10GY решили обсудить совместный план, но из-за напряжённой атмосферы встретились вне баз — заездом.</li>
+                    <li>За ними устроили погоню: оба оказались в реанимации.</li>
+                    <li>Север и Юг договорились вместе разгадывать загадку трупов — но кто-то явно против этого союза.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-momoi">Белая Юстиция · Момои Сацуки</span>
+                    <span class="tl-badge b-p10gy">P10GY · Итоши Саэ</span>
+                </div>
+            </article>
+
+            <article class="tl-card" style="--accent: #E8C55A;" data-lat="35.6400" data-lon="139.6900">
+                <div class="tl-date">02.04</div>
+                <h3 class="tl-title">Разгромлен бар «Haven»</h3>
+                <div class="tl-label">ИТОГИ</div>
+                <ul class="tl-itogi">
+                    <li>Под раннее утро бар «Haven» разгромлен вместе с владельцем — Velvet (Запад).</li>
+                    <li>Юг заверяет, что это не он, но внутри Фениксов уже есть те, кто подозревает нового главу.</li>
+                </ul>
+                <div class="tl-label">УЧАСТНИКИ</div>
+                <div class="tl-badges">
+                    <span class="tl-badge b-velvet">Velvet · владелец бара</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <script>
+        const map = new maplibregl.Map({
+            container: 'map',
+            style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+            center: [139.72, 35.67],
+            zoom: 11.5,
+            pitch: 50,
+            bearing: -25,
+            minZoom: 9,
+            maxZoom: 16,
+            attributionControl: false
+        });
+
+
+        // ---------- Окошко места ----------
+        let placePopupCurrent = null;
+        function placePopup(lngLat, name, url) {
+            if (placePopupCurrent) { placePopupCurrent.remove(); placePopupCurrent = null; }
+            placePopupCurrent = new maplibregl.Popup({
+                className: 'gt-popup',
+                closeButton: false,
+                closeOnClick: false,
+                anchor: 'left',
+                offset: [50, -14]
+            })
+            .setLngLat(lngLat)
+            .setHTML('<div class="pop-lead"></div>' +
+                     '<div class="pop-name">' + name + '</div>' +
+                     '<a class="pop-more" href="' + (url || '#') + '">Подробнее…</a>')
+            .addTo(map);
+        }
+
+
+        // ---------- Помощники ----------
+        function lerpHex(a, b, t) {
+            const pa = [parseInt(a.slice(1,3),16), parseInt(a.slice(3,5),16), parseInt(a.slice(5,7),16)];
+            const pb = [parseInt(b.slice(1,3),16), parseInt(b.slice(3,5),16), parseInt(b.slice(5,7),16)];
+            const c = pa.map((v, i) => Math.round(v + (pb[i] - v) * t));
+            return 'rgb(' + c.join(',') + ')';
+        }
+        function lerpCycle(colors, t) {
+            const seg = (colors.length - 1) * t;
+            const i = Math.min(Math.floor(seg), colors.length - 2);
+            return lerpHex(colors[i], colors[i + 1], seg - i);
+        }
+
+        function pointInRing(pt, ring) {
+            let inside = false;
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+                const xi = ring[i][0], yi = ring[i][1];
+                const xj = ring[j][0], yj = ring[j][1];
+                const hit = ((yi > pt[1]) !== (yj > pt[1])) &&
+                            (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi);
+                if (hit) inside = !inside;
+            }
+            return inside;
+        }
+        function pointInAny(pt, polygons) {
+            return polygons.some(r => pointInRing(pt, r));
+        }
+
+        const PHOENIX = [139.7330, 35.5864];
+        const FLAME_COLORS = ['#FF4FA3', '#FF7A1A', '#E8452E', '#FF4FA3'];
+
+        // Зоны: файл, цвета районов (для пятен и огня), насыщенный цвет зоны
+        const ZONES = [
+            ['восток.geojson',      '#3B3B42', '#6B6B75'],
+            ['запад.geojson',       ['#B96BEB', '#D4B96A', '#A88B77', '#8FAE8B'], '#7B4FA8'],
+            ['юг.geojson',          ['#F5A15D', '#F2A7C3', '#F2C94C', '#E85D5D'], '#E06A3A'],
+            ['север.geojson',       '#BFD9F2', '#4A7EBB'],
+            ['нейтральные.geojson', '#E8E6E0', '#9A9A9A']
+        ];
+
+        // Точечные подкраски: если у района есть имя в geojson — он получит свой цвет
+        const colorOverrides = {
+            'запад.geojson': {
+                'Итабаси': '#B96BEB',
+                'Itabashi': '#B96BEB'
+            }
+        };
+
+        const glowZones = [];
+        let fogPoints = [];
+
+        map.on('load', async function () {
+            const zonePolys = [];
+
+            for (const [filename, fillColors, zoneColor] of ZONES) {
+                try {
+                    const data = await fetch(filename)
+                        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+
+                    data.features.forEach((f) => {
+                        let base = Array.isArray(fillColors)
+                            ? fillColors[0 % fillColors.length]
+                            : fillColors;
+                        const props = f.properties || {};
+                        const nameKey = Object.keys(props).find(k =>
+                            ['name', 'NAME', 'name_ru', 'title', 'имя', 'название'].includes(k));
+                        if (nameKey && colorOverrides[filename]) {
+                            const own = colorOverrides[filename][props[nameKey]];
+                            if (own) base = own;
+                        }
+                        f.properties.fill = base;
+                    });
+
+                    map.addSource(filename, {'type': 'geojson', 'data': data});
+
+                    // Подложка: насыщенный цвет зоны, территория тихо светится
+                    map.addLayer({
+                        'id': filename + '-подложка',
+                        'type': 'fill',
+                        'source': filename,
+                        'paint': { 'fill-color': zoneColor, 'fill-opacity': 0.10 }
+                    });
+
+                    map.addLayer({
+                        'id': filename + '-граница-аура',
+                        'type': 'line',
+                        'source': filename,
+                        'paint': { 'line-color': zoneColor, 'line-opacity': 0.35, 'line-width': 7, 'line-blur': 4 }
+                    });
+                    map.addLayer({
+                        'id': filename + '-граница',
+                        'type': 'line',
+                        'source': filename,
+                        'paint': { 'line-color': zoneColor, 'line-opacity': 0.8, 'line-width': 1.5 }
+                    });
+
+                    // Дышащие пятна поверх
+                    const feats = [];
+                    data.features.forEach(f => {
+                        const g = f.geometry;
+                        const polys = g.type === 'Polygon' ? [g.coordinates]
+                                    : g.type === 'MultiPolygon' ? g.coordinates : [];
+                        polys.forEach(rings => {
+                            zonePolys.push(rings[0]);
+                            const ring = rings[0];
+                            let minX = 999, minY = 999, maxX = -999, maxY = -999;
+                            ring.forEach(c => {
+                                if (c[0] < minX) minX = c[0];
+                                if (c[0] > maxX) maxX = c[0];
+                                if (c[1] < minY) minY = c[1];
+                                if (c[1] > maxY) maxY = c[1];
+                            });
+                            const step = 0.028;
+                            for (let x = minX; x <= maxX; x += step) {
+                                for (let y = minY; y <= maxY; y += step) {
+                                    const px = x + (Math.random() - 0.5) * step * 0.8;
+                                    const py = y + (Math.random() - 0.5) * step * 0.8;
+                                    if (pointInRing([px, py], ring)) {
+                                        feats.push({
+                                            base: [px, py],
+                                            color: f.properties.fill,
+                                            phase: Math.random() * Math.PI * 2,
+                                            ax: 0.005 + Math.random() * 0.004,
+                                            ay: 0.005 + Math.random() * 0.004,
+                                            wx: 0.08 + Math.random() * 0.06,
+                                            r: 180 + Math.random() * 140
+                                        });
+                                    }
+                                }
+                            }
+                        });
+                    });
+
+                    const srcId = filename + '-свет';
+                    map.addSource(srcId, {'type': 'geojson', 'data': {'type': 'FeatureCollection', 'features': []}});
+
+                    map.addLayer({
+                        'id': srcId,
+                        'type': 'circle',
+                        'source': srcId,
+                        'paint': {
+                            'circle-color': ['get', 'color'],
+                            'circle-opacity': ['get', 'glow'],
+                            'circle-radius': ['get', 'radius'],
+                            'circle-blur': 4
+                        }
+                    });
+
+                    map.addLayer({
+                        'id': srcId + '-ядро',
+                        'type': 'circle',
+                        'source': srcId,
+                        'paint': {
+                            'circle-color': ['get', 'color'],
+                            'circle-opacity': ['get', 'core'],
+                            'circle-radius': ['get', 'corerad'],
+                            'circle-blur': 1.5
+                        }
+                    });
+
+                    glowZones.push({ src: srcId, feats: feats });
+
+                    // Туча над Востоком: плотные пятна с запасом за границу
+                    if (filename === 'восток.geojson') {
+                        const fog = [];
+                        data.features.forEach(f => {
+                            const g = f.geometry;
+                            const polys = g.type === 'Polygon' ? [g.coordinates]
+                                        : g.type === 'MultiPolygon' ? g.coordinates : [];
+                            polys.forEach(rings => {
+                                const ring = rings[0];
+                                let minX = 999, minY = 999, maxX = -999, maxY = -999;
+                                ring.forEach(c => {
+                                    if (c[0] < minX) minX = c[0];
+                                    if (c[0] > maxX) maxX = c[0];
+                                    if (c[1] < minY) minY = c[1];
+                                    if (c[1] > maxY) maxY = c[1];
+                                });
+                                const fstep = 0.014;
+                                const m = 0.025;
+                                for (let x = minX - m; x <= maxX + m; x += fstep) {
+                                    for (let y = minY - m; y <= maxY + m; y += fstep) {
+                                        const px = x + (Math.random() - 0.5) * fstep * 0.8;
+                                        const py = y + (Math.random() - 0.5) * fstep * 0.8;
+                                        const core = pointInRing([px, py], ring);
+                                        if (core || Math.random() < 0.4) {
+                                            fog.push({
+                                                base: [px, py],
+                                                phase: Math.random() * Math.PI * 2,
+                                                ax: 0.006 + Math.random() * 0.004,
+                                                ay: 0.005 + Math.random() * 0.004,
+                                                wx: 0.10 + Math.random() * 0.08,
+                                                r: 240 + Math.random() * 140,
+                                                k: core ? 1 : 0.55
+                                            });
+                                        }
+                                    }
+                                }
+                            });
+                        });
+                        fogPoints = fog;
+
+                        map.addSource('туман-восток', {'type': 'geojson', 'data': {'type': 'FeatureCollection', 'features': []}});
+                        map.addLayer({
+                            'id': 'туман-восток',
+                            'type': 'circle',
+                            'source': 'туман-восток',
+                            'paint': {
+                                'circle-color': '#78829A',
+                                'circle-opacity': ['get', 'fog'],
+                                'circle-radius': ['get', 'fradius'],
+                                'circle-blur': 4
+                            }
+                        });
+                        map.addLayer({
+                            'id': 'туман-восток-плотный',
+                            'type': 'circle',
+                            'source': 'туман-восток',
+                            'paint': {
+                                'circle-color': '#8A94AA',
+                                'circle-opacity': ['get', 'fog2'],
+                                'circle-radius': ['get', 'fradius2'],
+                                'circle-blur': 2.6
+                            }
+                        });
+                    }
+                } catch (e) {
+                    console.error('Не загрузился файл: ' + filename, e);
+                }
+            }
+
+            // Дороги: свечение + жила + бегущий свет
+            try {
+                const d = await fetch('дороги.geojson').then(r => r.json());
+
+                const kept = [];
+                (d.features || []).forEach(f => {
+                    const g = f.geometry;
+                    const lines = g.type === 'LineString' ? [g.coordinates]
+                                : g.type === 'MultiLineString' ? g.coordinates : [];
+                    const keptLines = [];
+                    lines.forEach(coords => {
+                        let piece = [];
+                        for (let i = 0; i < coords.length - 1; i++) {
+                            const mid = [(coords[i][0] + coords[i+1][0]) / 2,
+                                         (coords[i][1] + coords[i+1][1]) / 2];
+                            if (pointInAny(mid, zonePolys)) {
+                                if (!piece.length) piece.push(coords[i]);
+                                piece.push(coords[i+1]);
+                            } else if (piece.length) {
+                                keptLines.push(piece);
+                                piece = [];
+                            }
+                        }
+                        if (piece.length) keptLines.push(piece);
+                    });
+                    keptLines.forEach(l => {
+                        if (l.length > 1) kept.push({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': l}});
+                    });
+                });
+
+                map.addSource('дороги', {'type': 'geojson', 'data': {'type': 'FeatureCollection', 'features': kept}});
+
+                map.addLayer({
+                    'id': 'дороги-свечение',
+                    'type': 'line',
+                    'source': 'дороги',
+                    'paint': { 'line-color': '#FF2020', 'line-opacity': 0.45, 'line-width': 12, 'line-blur': 10 }
+                });
+                map.addLayer({
+                    'id': 'дороги',
+                    'type': 'line',
+                    'source': 'дороги',
+                    'paint': { 'line-color': '#FF6A6A', 'line-opacity': 0.9, 'line-width': 2.5 }
+                });
+                map.addLayer({
+                    'id': 'дороги-поток',
+                    'type': 'line',
+                    'source': 'дороги',
+                    'paint': { 'line-color': '#FFFFFF', 'line-opacity': 1, 'line-width': 2, 'line-blur': 1 }
+                });
+
+                const dashArraySequence = [
+                    [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5],
+                    [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
+                    [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5],
+                    [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]
+                ];
+                let stepIndex = 0;
+                let lastTime = 0;
+                function animateDash(time) {
+                    if (time - lastTime > 50) {
+                        map.setPaintProperty('дороги-поток', 'line-dasharray', dashArraySequence[stepIndex]);
+                        stepIndex = (stepIndex + 1) % dashArraySequence.length;
+                        lastTime = time;
+                    }
+                    requestAnimationFrame(animateDash);
+                }
+                requestAnimationFrame(animateDash);
+            } catch (e) {
+                console.error('Не загрузились дороги', e);
+            }
+
+            // Интересные места
+            const places = [
+                { name: 'Точка встречи — Сибуя', coords: [139.7016, 35.6595] },
+                { name: 'Ночные заезды — порт',  coords: [139.7700, 35.6200] },
+                { name: 'Мастерская Панка · Запад', coords: [139.6272, 35.7543] },
+                { name: 'Мастерская Алой бабочки · Север', coords: [139.7440, 35.7010] },
+                { name: 'Клуб «Second Circle» · Запад', coords: [139.6330, 35.6975] },
+                { name: 'Бар «Haven» · Запад', coords: [139.6845, 35.6965] }
+
+            ];
+
+            const pointsGeoJson = {
+                'type': 'FeatureCollection',
+                'features': places.map(p => ({
+                    'type': 'Feature',
+                    'geometry': { 'type': 'Point', 'coordinates': p.coords },
+                    'properties': { 'name': p.name }
+                }))
+            };
+
+            map.addSource('места', {'type': 'geojson', 'data': pointsGeoJson});
+
+            map.addLayer({
+                'id': 'места-ореол',
+                'type': 'circle',
+                'source': 'места',
+                'paint': {
+                    'circle-color': '#FFFFFF',
+                    'circle-opacity': 0.25,
+                    'circle-radius': 7,
+                    'circle-blur': 1
+                }
+            });
+
+            map.addLayer({
+                'id': 'места-ядро',
+                'type': 'circle',
+                'source': 'места',
+                'paint': {
+                    'circle-color': '#FFFFFF',
+                    'circle-radius': 2.5,
+                    'circle-stroke-width': 0.5,
+                    'circle-stroke-color': '#FFFFFF'
+                }
+            });
+
+            map.on('click', 'места-ядро', (e) =>
+                placePopup(e.features[0].properties.name));
+            map.on('mouseenter', 'места-ядро', () => map.getCanvas().style.cursor = 'pointer');
+            map.on('mouseleave', 'места-ядро', () => map.getCanvas().style.cursor = '');
+
+            // База «Фениксы»
+            map.addSource('феникс', {
+                'type': 'geojson',
+                'data': {
+                    'type': 'FeatureCollection',
+                    'features': [{
+                        'type': 'Feature',
+                        'geometry': { 'type': 'Point', 'coordinates': PHOENIX },
+                        'properties': { 'name': 'База «Фениксы»' }
+                    }]
+                }
+            });
+
+            map.addLayer({
+                'id': 'феникс-пламя',
+                'type': 'circle',
+                'source': 'феникс',
+                'paint': {
+                    'circle-color': '#FF7A1A',
+                    'circle-opacity': 0.6,
+                    'circle-radius': 26,
+                    'circle-blur': 1.4
+                }
+            });
+
+            map.addLayer({
+                'id': 'феникс-сердце',
+                'type': 'circle',
+                'source': 'феникс',
+                'paint': {
+                    'circle-color': '#FFE08A',
+                    'circle-opacity': 0.85,
+                    'circle-radius': 9,
+                    'circle-blur': 0.8
+                }
+            });
+
+            map.addLayer({
+                'id': 'феникс-ядро',
+                'type': 'circle',
+                'source': 'феникс',
+                'paint': {
+                    'circle-color': '#FFF3D6',
+                    'circle-radius': 4,
+                    'circle-stroke-width': 1,
+                    'circle-stroke-color': '#FFFFFF'
+                }
+            });
+
+            // === База «Полярная звезда» ===
+            const POLARIS = [139.7402, 35.6805];
+            const POLARIS_COLORS = ['#1E5AFF', '#4FC3FF', '#FFFFFF', '#4FC3FF', '#1E5AFF'];
+
+            map.addSource('полярная', {
+                'type': 'geojson',
+                'data': {
+                    'type': 'FeatureCollection',
+                    'features': [{
+                        'type': 'Feature',
+                        'geometry': { 'type': 'Point', 'coordinates': POLARIS },
+                        'properties': { 'name': 'База «Полярная звезда»' }
+                    }]
+                }
+            });
+
+            map.addLayer({
+                'id': 'полярная-сияние',
+                'type': 'circle',
+                'source': 'полярная',
+                'paint': {
+                    'circle-color': '#1E5AFF',
+                    'circle-opacity': 0.45,
+                    'circle-radius': 30,
+                    'circle-blur': 1.6
+                }
+            });
+
+            map.addLayer({
+                'id': 'полярная-ореол',
+                'type': 'circle',
+                'source': 'полярная',
+                'paint': {
+                    'circle-color': '#4FC3FF',
+                    'circle-opacity': 0.7,
+                    'circle-radius': 13,
+                    'circle-blur': 0.9
+                }
+            });
+
+            map.addLayer({
+                'id': 'полярная-ядро',
+                'type': 'circle',
+                'source': 'полярная',
+                'paint': {
+                    'circle-color': '#FFFFFF',
+                    'circle-radius': 4.5,
+                    'circle-stroke-width': 1,
+                    'circle-stroke-color': '#CFE9FF'
+                }
+            });
+
+            map.addSource('полярная-лучи', {
+                'type': 'geojson',
+                'data': {
+                    'type': 'FeatureCollection',
+                    'features': [
+                                                { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0], POLARIS[1] + 0.008]] } },
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0], POLARIS[1] - 0.008]] } },
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0] + 0.010, POLARIS[1]]] } },
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0] - 0.010, POLARIS[1]]] } }
+                    ]
+                }
+            });
+
+                        // Малые диагональные лучи: как вторичные лучики сияния
+            map.addSource('полярная-лучи-малые', {
+                'type': 'geojson',
+                'data': {
+                    'type': 'FeatureCollection',
+                    'features': [
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0] + 0.0055, POLARIS[1] + 0.0044]] } },
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0] + 0.0055, POLARIS[1] - 0.0044]] } },
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0] - 0.0055, POLARIS[1] + 0.0044]] } },
+                        { 'type': 'Feature', 'geometry': { 'type': 'LineString', 'coordinates': [POLARIS, [POLARIS[0] - 0.0055, POLARIS[1] - 0.0044]] } }
+                    ]
+                }
+            });
+            map.addLayer({
+                'id': 'полярная-лучи-малые',
+                'type': 'line',
+                'source': 'полярная-лучи-малые',
+                'paint': {
+                    'line-color': '#CDEAFF',
+                    'line-opacity': 0.6,
+                    'line-width': 1.4,
+                    'line-blur': 1.8
+                }
+            });
+
+            map.addLayer({
+                'id': 'полярная-лучи-свечение',
+                'type': 'line',
+                'source': 'полярная-лучи',
+                'paint': {
+                    'line-color': '#9FD4FF',
+                    'line-opacity': 0.5,
+                    'line-width': 7,
+                    'line-blur': 4
+                }
+            });
+            map.addLayer({
+                'id': 'полярная-лучи',
+                'type': 'line',
+                'source': 'полярная-лучи',
+                'paint': {
+                    'line-color': '#DFF1FF',
+                    'line-opacity': 0.8,
+                    'line-width': 2.2,
+                    'line-blur': 1.2
+                }
+            });
+
+            // === База «Шаманы» ===
+            const SHAMAN = [139.6351, 35.7278];
+            const SHAMAN_COLORS = ['#7B2FBE', '#3BA55D', '#E8C55A', '#3BA55D', '#7B2FBE'];
+
+            map.addSource('шаманы', {
+                'type': 'geojson',
+                'data': {
+                    'type': 'FeatureCollection',
+                    'features': [{
+                        'type': 'Feature',
+                        'geometry': { 'type': 'Point', 'coordinates': SHAMAN },
+                        'properties': { 'name': 'База «Шаманы»' }
+                    }]
+                }
+            });
+
+            map.addLayer({
+                'id': 'шаманы-аура',
+                'type': 'circle',
+                'source': 'шаманы',
+                'paint': {
+                    'circle-color': '#7B2FBE',
+                    'circle-opacity': 0.4,
+                    'circle-radius': 32,
+                    'circle-blur': 1.6
+                }
+            });
+
+            map.addLayer({
+                'id': 'шаманы-ореол',
+                'type': 'circle',
+                'source': 'шаманы',
+                'paint': {
+                    'circle-color': '#3BA55D',
+                    'circle-opacity': 0.55,
+                    'circle-radius': 16,
+                    'circle-blur': 1
+                }
+            });
+
+            map.addLayer({
+                'id': 'шаманы-сердце',
+                'type': 'circle',
+                'source': 'шаманы',
+                'paint': {
+                    'circle-color': '#FFE9A8',
+                    'circle-opacity': 0.85,
+                    'circle-radius': 8,
+                    'circle-blur': 0.7
+                }
+            });
+
+            map.addLayer({
+                'id': 'шаманы-ядро',
+                'type': 'circle',
+                'source': 'шаманы',
+                'paint': {
+                    'circle-color': '#FFF7DC',
+                    'circle-radius': 3.5,
+                    'circle-stroke-width': 1,
+                    'circle-stroke-color': '#E8C55A'
+                }
+            });
+
+            // Потоки ветра: частицы по вытянутым орбитам
+            const windOrbits = [];
+            const orbitDefs = [
+                { rx: 0.007, ry: 0.0052, speed: 0.55, n: 3 },
+                { rx: 0.011, ry: 0.0082, speed: 0.38, n: 4 },
+                { rx: 0.016, ry: 0.0120, speed: 0.26, n: 3 }
+            ];
+            orbitDefs.forEach((o, oi) => {
+                for (let i = 0; i < o.n; i++) {
+                    windOrbits.push({
+                        rx: o.rx,
+                        ry: o.ry,
+                        speed: o.speed,
+                        phase: (i / o.n) * Math.PI * 2,
+                        color: ['#B98BE8', '#3BA55D', '#E8C55A'][oi % 3]
+                    });
+                }
+            });
+
+            map.addSource('шаманы-ветер', {
+                'type': 'geojson',
+                'data': { 'type': 'FeatureCollection', 'features': [] }
+            });
+            map.addLayer({
+                'id': 'шаманы-ветер-хвосты',
+                'type': 'line',
+                'source': 'шаманы-ветер',
+                'paint': {
+                    'line-color': ['get', 'color'],
+                    'line-opacity': 0.45,
+                    'line-width': 2,
+                    'line-blur': 2.5
+                }
+            });
+            map.addLayer({
+                'id': 'шаманы-ветер-точки',
+                'type': 'circle',
+                'source': 'шаманы-ветер',
+                'paint': {
+                    'circle-color': ['get', 'color'],
+                    'circle-opacity': 0.9,
+                    'circle-radius': 2.5,
+                    'circle-blur': 0.4
+                }
+            });
+
+            // === Общая база: сердце всей ролевой ===
+            const HUB = [139.7503, 35.7348];
+            const RAINBOW = ['#FF5A5A', '#FFB347', '#FFE84D', '#7CFC66', '#4FC3FF', '#7B6BFF', '#C86BFF'];
+
+            map.addSource('хаб', {
+                'type': 'geojson',
+                'data': {
+                    'type': 'FeatureCollection',
+                    'features': [{
+                        'type': 'Feature',
+                        'geometry': { 'type': 'Point', 'coordinates': HUB },
+                        'properties': { 'name': 'Общая база' }
+                    }]
+                }
+            });
+
+            // Внешняя радужная аура: медленно переливается всей радугой
+            map.addLayer({
+                'id': 'хаб-аура',
+                'type': 'circle',
+                'source': 'хаб',
+                'paint': {
+                    'circle-color': '#7B6BFF',
+                    'circle-opacity': 0.35,
+                    'circle-radius': 55,
+                    'circle-blur': 2
+                }
+            });
+
+            // Золотое сердце
+            map.addLayer({
+                'id': 'хаб-сердце',
+                'type': 'circle',
+                'source': 'хаб',
+                'paint': {
+                    'circle-color': '#FFE9A8',
+                    'circle-opacity': 0.85,
+                    'circle-radius': 14,
+                    'circle-blur': 0.9
+                }
+            });
+
+            // Белое ядро — крупнее, чем у всех баз
+            map.addLayer({
+                'id': 'хаб-ядро',
+                'type': 'circle',
+                'source': 'хаб',
+                'paint': {
+                    'circle-color': '#FFFFFF',
+                    'circle-radius': 6.5,
+                    'circle-stroke-width': 1.5,
+                    'circle-stroke-color': '#FFF3D6'
+                }
+            });
+
+            // Радужные кольца: расходятся от базы и тают
+            map.addSource('хаб-кольца', {
+                'type': 'geojson',
+                'data': { 'type': 'FeatureCollection', 'features': [] }
+            });
+            map.addLayer({
+                'id': 'хаб-кольца',
+                'type': 'line',
+                'source': 'хаб-кольца',
+                'paint': {
+                    'line-color': ['get', 'color'],
+                    'line-opacity': ['get', 'op'],
+                    'line-width': ['get', 'w'],
+                    'line-blur': 2.5
+                }
+            });
+
+            // ---------- Единый цикл анимации ----------
+            let phase = 0;
+            let flamePhase = 0;
+            let lastT = performance.now();
+
+            function animateAll() {
+                const now = performance.now();
+                const dt = Math.min((now - lastT) / 16.7, 3);
+                lastT = now;
+                phase += 0.06 * dt;
+                flamePhase += 0.05 * dt;
+
+                // Дышащие огоньки мест
+                const glow = 0.15 + 0.2 * Math.abs(Math.sin(phase));
+                const ring = 7 + 4 * Math.sin(phase);
+                map.setPaintProperty('места-ореол', 'circle-opacity', Math.max(glow, 0.05));
+                map.setPaintProperty('места-ореол', 'circle-radius', ring);
+
+                // Пламя «Фениксов»
+                const t = (flamePhase * 0.35) % 1;
+                const flameColor = lerpCycle(FLAME_COLORS, t);
+                map.setPaintProperty('феникс-пламя', 'circle-color', flameColor);
+                map.setPaintProperty('феникс-пламя', 'circle-opacity', 0.45 + 0.25 * Math.sin(flamePhase));
+                map.setPaintProperty('феникс-пламя', 'circle-radius', 26 + 6 * Math.sin(flamePhase * 1.3));
+
+                // Полярная звезда: мерцание и перелив
+                const star = 0.5 + 0.5 * Math.sin(flamePhase * 0.8);
+                const starColor = lerpCycle(POLARIS_COLORS, (flamePhase * 0.12) % 1);
+                map.setPaintProperty('полярная-сияние', 'circle-color', starColor);
+                map.setPaintProperty('полярная-сияние', 'circle-opacity', (0.35 + 0.5 * star) * 0.55);
+                map.setPaintProperty('полярная-сияние', 'circle-radius', 30 + 8 * star);
+                map.setPaintProperty('полярная-ореол', 'circle-color', starColor);
+                map.setPaintProperty('полярная-ореол', 'circle-opacity', 0.4 + 0.45 * star);
+                map.setPaintProperty('полярная-ореол', 'circle-radius', 13 + 3 * star);
+                map.setPaintProperty('полярная-лучи', 'line-opacity', 0.55 + 0.45 * star);
+                map.setPaintProperty('полярная-лучи-свечение', 'line-opacity', 0.30 + 0.35 * star);
+                // Малые лучики мерцают с лёгким сдвигом фазы — звезда «играет» лучами
+                const starSmall = 0.5 + 0.5 * Math.sin(flamePhase * 0.8 + 0.9);
+                map.setPaintProperty('полярная-лучи-малые', 'line-opacity', 0.30 + 0.55 * starSmall);
+
+                // Шаманы: переливающаяся аура
+                const shamanWave = 0.5 + 0.5 * Math.sin(flamePhase * 0.6);
+                const shamanColor = lerpCycle(SHAMAN_COLORS, (flamePhase * 0.10) % 1);
+                map.setPaintProperty('шаманы-аура', 'circle-color', shamanColor);
+                map.setPaintProperty('шаманы-аура', 'circle-opacity', 0.25 + 0.30 * shamanWave);
+                map.setPaintProperty('шаманы-аура', 'circle-radius', 32 + 7 * shamanWave);
+                map.setPaintProperty('шаманы-ореол', 'circle-color', shamanColor);
+                map.setPaintProperty('шаманы-ореол', 'circle-opacity', 0.40 + 0.30 * shamanWave);
+                map.setPaintProperty('шаманы-сердце', 'circle-radius', 8 + 2.5 * shamanWave);
+
+                // Потоки ветра по орбитам
+                if (windOrbits.length) {
+                    const feats = windOrbits.map(p => {
+                        const a = p.phase + flamePhase * p.speed;
+                        const head = [
+                            SHAMAN[0] + p.rx * Math.cos(a),
+                            SHAMAN[1] + p.ry * Math.sin(a)
+                        ];
+                        const b = a - 0.35;
+                        const tail = [
+                            SHAMAN[0] + p.rx * Math.cos(b),
+                            SHAMAN[1] + p.ry * Math.sin(b)
+                        ];
+                        return {
+                            'type': 'Feature',
+                            'geometry': { 'type': 'LineString', 'coordinates': [tail, head] },
+                            'properties': { 'color': p.color }
+                        };
+                    });
+                    map.getSource('шаманы-ветер').setData({'type': 'FeatureCollection', 'features': feats});
+                }
+
+                // Общая база: пульсирующее сердце + радужные кольца
+                const hubWave = 0.5 + 0.5 * Math.sin(flamePhase * 0.5);
+                const hubColor = lerpCycle(RAINBOW, (flamePhase * 0.08) % 1);
+                map.setPaintProperty('хаб-аура', 'circle-color', hubColor);
+                map.setPaintProperty('хаб-аура', 'circle-opacity', 0.22 + 0.22 * hubWave);
+                map.setPaintProperty('хаб-аура', 'circle-radius', 55 + 10 * hubWave);
+                map.setPaintProperty('хаб-сердце', 'circle-radius', 14 + 3.5 * hubWave);
+                map.setPaintProperty('хаб-сердце', 'circle-color', lerpCycle(['#FFE9A8', '#FFF6DE', '#FFE9A8'], (flamePhase * 0.2) % 1));
+
+                // Кольца: каждое рождается у ядра белым, расширяется, проявляя цвет, и тает
+                const ringFeats = [];
+                const RMIN = 0.004;   // стартовый радиус кольца (градусы)
+                const RMAX = 0.035;   // конечный радиус
+                const NPT = 48;       // точек на окружность
+                for (let k = 0; k < 5; k++) {
+                    let t = ((flamePhase * 0.16) - k / 5) % 1;
+                    if (t < 0) t += 1;
+                    const rr = RMIN + (RMAX - RMIN) * t;
+                    const coords = [];
+                    for (let i = 0; i <= NPT; i++) {
+                        const ang = (i / NPT) * Math.PI * 2;
+                        coords.push([
+                            HUB[0] + rr * Math.cos(ang),
+                            HUB[1] + rr * 0.82 * Math.sin(ang)   // эллипс из-за искажения координат
+                        ]);
+                    }
+                    const fade = Math.sin(Math.PI * t);   // мягкое появление и затухание
+                    ringFeats.push({
+                        'type': 'Feature',
+                        'geometry': { 'type': 'LineString', 'coordinates': coords },
+                        'properties': {
+                            'color': RAINBOW[(k + Math.floor(flamePhase * 0.08)) % RAINBOW.length],
+                            'op': 0.55 * fade,
+                            'w': 4 - 2 * t
+                        }
+                    });
+                }
+                map.getSource('хаб-кольца').setData({'type': 'FeatureCollection', 'features': ringFeats});
+
+                // Светящееся поле территорий
+                glowZones.forEach(z => {
+                    const feats = z.feats.map(p => {
+                        const px = p.base[0] + p.ax * Math.cos(phase * p.wx + p.phase);
+                        const py = p.base[1] + p.ay * Math.sin(phase * p.wx + p.phase);
+                        const wave = 0.5 + 0.5 * Math.sin(phase * 0.22 + p.phase);
+                        const gl = 0.10 + 0.18 * wave;
+                        const rd = p.r * (0.92 + 0.08 * Math.sin(phase * 0.18 + p.phase * 0.7));
+                        return {
+                            'type': 'Feature',
+                            'geometry': { 'type': 'Point', 'coordinates': [px, py] },
+                            'properties': {
+                                'color': p.color,
+                                'glow': gl,
+                                'radius': rd,
+                                'core': Math.max(gl - 0.14, 0) * 1.5,
+                                'corerad': rd * 0.35
+                            }
+                        };
+                    });
+                    map.getSource(z.src).setData({'type': 'FeatureCollection', 'features': feats});
+                });
+
+                // Туча Востока
+                if (fogPoints.length) {
+                    const ff = fogPoints.map(p => {
+                        const px = p.base[0] + p.ax * Math.cos(phase * p.wx + p.phase);
+                        const py = p.base[1] + p.ay * Math.sin(phase * p.wx + p.phase);
+                        const wave = 0.5 + 0.5 * Math.sin(phase * 0.3 + p.phase);
+                        const fo = (0.20 + 0.14 * wave) * p.k;
+                        const fr = p.r * (0.92 + 0.10 * Math.sin(phase * 0.25 + p.phase));
+                        return {
+                            'type': 'Feature',
+                            'geometry': { 'type': 'Point', 'coordinates': [px, py] },
+                            'properties': {
+                                'fog': fo,
+                                'fradius': fr,
+                                'fog2': fo * 0.7,
+                                'fradius2': fr * 0.55
+                            }
+                        };
+                    });
+                    map.getSource('туман-восток').setData({'type': 'FeatureCollection', 'features': ff});
+                }
+
+                requestAnimationFrame(animateAll);
+            }
+            animateAll();
+
+            // ---------- Окошки всех мест ----------
+            const PLACE_LAYERS = [
+                'места-ореол',
+                'феникс-пламя',
+                'полярная-сияние',
+                'шаманы-аура',
+                'хаб-аура'
+            ];
+            const PLACE_INFO = {
+                'База «Фениксы»': 'feniksy.html',
+                'База «Полярная звезда»': 'baza-severa.html',
+                'База «Шаманы»': 'shamany.html',
+                'Общая база': 'hub.html',
+                'Мастерская Панка · Запад': 'master-pank.html',
+                'Мастерская Алой бабочки · Север': 'master-babochka.html',
+                'Клуб «Second Circle» · Запад': 'club-second-circle.html',
+                'Бар «Haven» · Запад': 'bar-haven.html',
+
+            };
+
+            PLACE_LAYERS.forEach(function (id) {
+                map.on('click', id, function (e) {
+                    const f = e.features[0];
+                    placePopup(f.geometry.coordinates, f.properties.name, PLACE_INFO[f.properties.name]);
+    });
+                map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer');
+                map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
+            });
+
+            // Клик по пустому месту карты — закрыть окошко
+            map.on('click', function (e) {
+                const hits = map.queryRenderedFeatures(e.point, { layers: PLACE_LAYERS });
+                if (!hits.length && placePopupCurrent) placePopupCurrent.remove();
+            });
+
+
+
+            // Правый клик — координаты
+            map.on('contextmenu', (e) => {
+                new maplibregl.Popup({ offset: 8 })
+                    .setLngLat(e.lngLat)
+                    .setHTML('Долгота: ' + e.lngLat.lng.toFixed(4) +
+                             '<br>Широта: ' + e.lngLat.lat.toFixed(4))
+                    .addTo(map);
+            });
+        });
+        
+    </script>
+    <!-- Кнопка меню: три строки -->
+    <button id="menu-btn" aria-label="Меню">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- Затемнение карты при открытом меню -->
+    <div id="menu-backdrop"></div>
+
+<!-- Выезжающая панель -->
+<nav id="menu-panel">
+    <div class="menu-head">НАВИГАЦИЯ</div>
+
+    <a class="menu-link" href="about.html">О нас</a>
+
+    <div class="menu-group">
+        <button class="menu-link menu-toggle">Базы <span class="menu-arrow">▾</span></button>
+        <div class="menu-sub">
+            <a class="menu-sublink" href="baza-severa.html">Полярная звезда · Север</a>
+            <a class="menu-sublink" href="feniksy.html">Фениксы · Юг</a>
+            <a class="menu-sublink" href="shamany.html">Шаманы · Запад</a>
+            <a class="menu-sublink" href="hub.html">Общая база · Центр</a>
+            <span class="menu-sublink menu-soon">не анонсировано · Восток</span>
+        </div>
+    </div>
+
+    <a class="menu-link" href="chronicles.html">Хроники сезона</a>
+    <a class="menu-link" href="racers.html">Гонщики</a>
+    <a class="menu-link" href="rules.html">Правила</a>
+    <a class="menu-link" href="contacts.html">Контакты</a>
+
+</nav>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const backdrop = document.getElementById('menu-backdrop');
+        const toggle = document.querySelector('.menu-toggle');
+
+        function closeMenu() { document.body.classList.remove('menu-open'); }
+        menuBtn.addEventListener('click', () => document.body.classList.toggle('menu-open'));
+        backdrop.addEventListener('click', closeMenu);
+        toggle.addEventListener('click', () => document.body.classList.toggle('menu-open-bands'));
+    </script>
+
+</body>
+</html>

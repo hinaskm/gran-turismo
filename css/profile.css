@@ -1,0 +1,422 @@
+/* ===== АНКЕТЫ · общий каркас ===== */
+
+.pf-page {
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    color: #EAF2FF;
+    background:
+        radial-gradient(1200px 800px at 70% 20%, var(--bg2), transparent 60%),
+        linear-gradient(160deg, var(--bg1), #05080f 80%);
+    background-attachment: fixed;
+}
+
+.pf {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 32px 40px;
+    box-sizing: border-box;
+}
+
+/* банда в углу */
+.pf-gang {
+    position: absolute;
+    top: 32px; left: 40px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--gang);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--gang) 55%, transparent);
+}
+
+/* навигация сверху по центру */
+.pf-nav {
+    position: absolute;
+    top: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+}
+.pf-nav a {
+    color: #B9C7E0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: color .2s;
+}
+.pf-nav a:hover { color: var(--gang); }
+
+/* левая колонка */
+.pf-left {
+    max-width: 420px;
+    margin-top: 140px;
+    position: relative;
+    z-index: 2;
+}
+.pf-name {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    margin: 0 0 10px;
+    color: #fff;
+    text-shadow: 0 0 30px color-mix(in srgb, var(--gang) 40%, transparent);
+}
+.pf-real {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gang);
+}
+.pf-meta {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #8FA0BF;
+    letter-spacing: .06em;
+}
+.pf-intro {
+    margin-top: 28px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #C9D6EC;
+}
+.pf-since {
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gang);
+}
+
+.pf-left .pf-audio {
+    margin-top: 26px;
+    max-width: 360px;
+}
+
+/* персонаж по центру, края растворяются в фоне */
+.pf-char {
+    position: absolute;
+    top: auto;
+    bottom: 0;                 /* привязка к низу страницы */
+    left: 38%;
+    height: 88%;               /* единственная ручка для подгонки */
+    width: auto;
+    object-fit: contain;
+    object-position: bottom;
+    pointer-events: none;
+    z-index: 0;
+    filter: drop-shadow(0 0 40px rgba(0,0,0,.55));
+
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+        linear-gradient(to bottom, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+        linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* табы справа */
+.pf-tabs {
+    position: absolute;
+    top: 110px; right: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+    z-index: 4;
+}
+.pf-tab {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #7386A8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color .25s, transform .25s;
+}
+.pf-tab i {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gang);
+    box-shadow: 0 0 10px var(--gang);
+    opacity: 0;
+    transition: opacity .25s;
+}
+.pf-tab:hover { color: #EAF2FF; transform: translateX(-4px); }
+.pf-tab.is-active { color: var(--gang); }
+.pf-tab.is-active i { opacity: 1; }
+
+/* панели разделов: раскрываются на всю страницу */
+.pf-panel {
+    position: absolute;
+    top: 110px; left: 40px; right: 240px; bottom: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s;
+    overflow-y: auto;
+    padding-right: 8px;
+    z-index: 3;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gang) transparent;
+}
+.pf-page.pf-opened .pf-panel.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* тексты и списки внутри панели */
+.pf-panel h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gang);
+    margin: 0 0 18px;
+}
+.pf-panel p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #C9D6EC;
+    margin: 0 0 18px;
+}
+.pf-list { margin: 0; padding: 0; list-style: none; }
+.pf-list li {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #C9D6EC;
+    padding: 10px 0 10px 20px;
+    border-left: 2px solid color-mix(in srgb, var(--gang) 45%, transparent);
+    margin-bottom: 14px;
+}
+.pf-link {
+    color: var(--gang);
+    text-decoration: none;
+    border-bottom: 1px dashed color-mix(in srgb, var(--gang) 60%, transparent);
+}
+.pf-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.pf-gallery img {
+    width: 100%;
+    aspect-ratio: 3 / 4;      /* единый формат всех ячеек */
+    object-fit: cover;         /* обрезка по рамке без искажений */
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    display: block;
+    cursor: pointer;
+    transition: transform .25s ease;
+}
+
+.pf-gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* «широкая» галерея — если где-то хочется горизонтальный формат ячеек */
+.pf-gallery--wide img {
+    aspect-ratio: 16 / 10;
+}
+
+
+/* мини-плеер */
+.pf-audio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0;
+    padding: 12px 16px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid color-mix(in srgb, var(--gang) 25%, transparent);
+    border-radius: 12px;
+}
+.pf-audio-play {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: var(--gang);
+    color: #06121c;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s;
+}
+.pf-audio-play:hover { transform: scale(1.1); }
+.pf-audio-body { flex: 1; min-width: 0; }
+.pf-audio-name {
+    font-size: 13px;
+    letter-spacing: .05em;
+    color: #EAF2FF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 8px;
+}
+.pf-audio-bar {
+    height: 4px;
+    background: #2a3550;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.pf-audio-fill {
+    height: 100%;
+    width: 0;
+    background: var(--gang);
+    border-radius: 2px;
+}
+.pf-audio-time {
+    font-size: 12px;
+    color: #8FA0BF;
+    font-variant-numeric: tabular-nums;
+}
+
+/* раскрытие: прячем левую колонку и персонажа — только на десктопе */
+@media (min-width: 961px) {
+    .pf-left, .pf-char {
+        transition: opacity .35s;
+    }
+    .pf-page.pf-opened .pf-left,
+    .pf-page.pf-opened .pf-char {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* мобильная раскладка */
+@media (max-width: 960px) {
+    .pf { padding: 24px 20px 0; }
+
+    /* шапка перестаёт быть абсолютной и складывается в поток */
+    .pf-gang {
+        position: static;
+        margin-bottom: 14px;
+    }
+    .pf-nav {
+        position: static;
+        transform: none;
+        margin-bottom: 8px;
+    }
+
+    .pf-left {
+        margin-top: 24px;
+        max-width: none;
+    }
+
+    .pf-char {
+        position: static;
+        height: auto;
+        max-width: min(70vw, 320px);
+        margin: 16px auto 0;
+        display: block;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .pf-tabs {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 20px;
+    }
+
+    /* панели: из абсолютных становятся обычными блоками;
+       видна только открытая, остальные не занимают места */
+    .pf-panel {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        overflow: visible;
+        padding-right: 0;
+        display: none;
+    }
+    .pf-panel.is-visible {
+        display: block;
+        padding: 24px 0 60px;
+    }
+
+    .pf-gallery { grid-template-columns: 1fr; }
+    .pf-gallery--wide { grid-template-columns: 1fr; }
+}
+
+.pf-audio-vol {
+    width: 60px;
+    height: 4px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, .15);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.pf-audio-vol-fill {
+    width: 60%;
+    height: 100%;
+    background: var(--gang);
+    border-radius: 2px;
+}
+.pf-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(5, 7, 12, .88);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.pf-lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pf-lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+    transform: scale(.96);
+    transition: transform .25s ease;
+}
+
+.pf-lightbox.is-open img {
+    transform: scale(1);
+}
+
+.pf-lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: .7;
+}
+
+.pf-lightbox-close:hover { opacity: 1; }

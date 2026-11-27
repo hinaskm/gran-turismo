@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клуб «Second Circle» · Запад — Gran Turismo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+        }
+        .cl-hero {
+            position: relative;
+            height: 46vh;
+            min-height: 320px;
+            background: url('img/places/club-1.jpg') center 40% / cover no-repeat;
+        }
+        .cl-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,12,16,0.4) 0%, rgba(11,12,16,0.1) 40%, rgba(11,12,16,1) 100%);
+        }
+        .cl-title { position: absolute; left: 30px; bottom: 26px; z-index: 2; }
+        .cl-title small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: rgba(235, 235, 245, 0.55);
+            margin-bottom: 8px;
+        }
+        .cl-title h1 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(24px, 4.5vw, 42px);
+            letter-spacing: 2px;
+            color: #F2A7C3;
+            text-shadow: 0 0 14px rgba(242, 167, 195, 0.45);
+        }
+        .cl-wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 80px; }
+        .cl-lead {
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+            border-left: 2px solid #F2A7C3;
+            padding-left: 20px;
+            margin: 0 0 40px;
+        }
+        .cl-body p {
+            font-size: 15.5px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.75);
+            margin: 0 0 18px;
+        }
+        .cl-gal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 36px 0;
+        }
+        .cl-gal img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: zoom-in;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .cl-gal img:hover { transform: translateY(-3px); opacity: 0.92; }
+        .cl-section-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 48px 0 8px;
+        }
+        .cl-section-sub {
+            font-size: 13.5px;
+            font-weight: 300;
+            color: rgba(235, 235, 245, 0.5);
+            margin: 0 0 24px;
+        }
+        .cl-staff {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+        .cl-card {
+            border: 1px solid rgba(235, 235, 245, 0.14);
+            border-top: 2px solid #F2A7C3;
+            border-radius: 8px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .cl-card h3 {
+            margin: 0 0 2px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 1px;
+            color: #F2A7C3;
+        }
+                .cl-card .cl-face {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .cl-card .cl-role {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(235, 235, 245, 0.45);
+            margin-bottom: 10px;
+        }
+        .cl-card p {
+            font-size: 13.5px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.72);
+            margin: 0;
+        }
+        .cl-owner {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            border: 1px solid rgba(235, 235, 245, 0.14);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin: 44px 0 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .cl-owner img {
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex: 0 0 auto;
+        }
+        .cl-owner h3 {
+            margin: 0 0 6px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .cl-owner p {
+            margin: 0 0 10px;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.7);
+        }
+        .cl-fact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+            font-size: 12.5px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.45);
+        }
+        .cl-fact span b { color: rgba(235, 235, 245, 0.75); font-weight: 500; }
+        .cl-owner a {
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #9FB6D9;
+            text-decoration: none;
+            border-bottom: 1px dashed #9FB6D9;
+        }
+        .cl-owner a:hover { color: #EDEDF2; }
+        .cl-back {
+            display: inline-block;
+            margin-top: 40px;
+            font-size: 14px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(235, 235, 245, 0.45);
+        }
+        .cl-back:hover { color: #EDEDF2; }
+        .cl-lightbox {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(4, 5, 9, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        .cl-lightbox.is-open { display: flex; }
+        .cl-lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 4px; }
+        @media (max-width: 640px) {
+            .cl-title { left: 16px; right: 16px; }
+            .cl-owner { flex-direction: column; }
+            .cl-gal { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="cl-hero">
+        <div class="cl-title">
+            <small>ЗАПАД · ШАМАНЫ</small>
+            <h1>Second Circle</h1>
+        </div>
+    </header>
+
+    <main class="cl-wrap">
+
+        <p class="cl-lead">Добро пожаловать в мир, где сбудутся самые грязные желания.
+            Местечко не для всех подряд — Годзилла у внутренней двери не пустит абы кого,
+            но если ты из своих и знаешь волшебные слова, Сезам откроется.</p>
+
+        <div class="cl-body">
+            <p>Некогда неприметное здание в одном из районов Западного региона обзавелось
+                симпатичной розовой вывеской. Ступаешь вниз по крутым ступеням — глазные
+                яблоки болят от яркого неона, в лёгкие набивается удушливый сладкий дым,
+                из-за музыки ничего не слышно. Привыкаешь быстро.</p>
+            <p>Внутри расхаживают девчонки — а порой и мальчишки — в чём мать родила:
+                разносят напитки, кружат на пилоне, ублажают танцами. В отличие от подобных
+                мест, здесь позволяют себе вольности — любой каприз за ваши деньги. Но не
+                стоит слишком усердствовать: поломаешь то, что тебе не принадлежит, —
+                и поломают тебя.</p>
+            <p>Здесь можно выпить, покурить, насладиться видами и за дополнительную плату
+                отправиться в приватные комнаты с тем, кто приглянулся. А по документам это
+                обычный стриптиз — и ничего некультурного.</p>
+            <p>Всем членам Западного клана — щедрые скидки.</p>
+        </div>
+
+        <div class="cl-gal">
+            <img src="img/places/club-2.jpg" alt="">
+            <img src="img/places/club-3.jpg" alt="">
+            <img src="img/places/club-4.jpg" alt="">
+            <img src="img/places/club-5.jpg" alt="">
+            <img src="img/places/club-6.jpg" alt="">
+            <img src="img/places/club-7.jpg" alt="">
+            <img src="img/places/club-8.jpg" alt="">
+            <img src="img/places/club-9.jpg" alt="">
+        </div>
+
+        <h2 class="cl-section-title">Работники клуба</h2>
+        <p class="cl-section-sub">Те, кто держит «Второй круг» на плаву — и не только
+            за счёт танцев.</p>
+
+        <div class="cl-staff">
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-kuki.jpg" alt="Куки">
+                <h3>Куки</h3>
+                <div class="cl-role">Хэруки Ая · официантка</div>
+                <p>Девочка-глупышка: кокетливая, игривая, резвая. Очаровывает большую часть
+                    клиентов — и слишком хорошо читает людей. Способна многое узнать,
+                    лишь бросив короткий взгляд, виду не подаст и вытянет из клиента столько,
+                    что тот ничего не поймёт. В прошлом мошенница: притворялась ясновидящей
+                    и дурила людей на огромные суммы, за что едва не была поймана. Иногда
+                    её навыки пригождаются не только для заработка.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-shoko.jpg" alt="Шоко">
+                <h3>Шоко</h3>
+                <div class="cl-role">Дебора Теллер · танцовщица</div>
+                <p>Иностранка из США: приезжала обучаться культуре, языку и единоборствам,
+                    но жизнь сложилась иначе. Поражает гибкостью и гипнотизирует
+                    хореографией. Владеет несколькими видами боевых искусств и прекрасно
+                    постоит за себя — изначально метила в вышибалы и до сих пор иногда
+                    исполняет эти обязанности. Японский знает плохо. Язык страсти — на все
+                    сто.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-kioto.jpg" alt="Киото">
+                <h3>Киото</h3>
+                <div class="cl-role">Чиоко Шаори · хостес, метит на повышение</div>
+                <p>Самая старшая сотрудница, знает все тонкости работы. Помимо основных
+                    обязанностей оказывает особые услуги клиентам, помогает хозяину
+                    с управлением клубом и устранением проблем, проводит собеседования
+                    кандидатов. Через неё Хара получает дополнительное спонсирование —
+                    отмывание денег, заработанных с продажи контрабандной техники.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-mimi.jpg" alt="Мими">
+                <h3>Мими</h3>
+                <div class="cl-role">Минояши Миюки · танцовщица</div>
+                <p>Некогда мечтала обучаться на врача, но слишком рано оказалась
+                    в индустрии. Хара знал её ещё в свои двадцать: открыв клуб, за большие
+                    деньги выкупил девушку у прежнего сутенёра. Держит её в особой,
+                    возникшей за много лет привязанности. На неё почти не оказывается
+                    давления — и именно с ней Казуя однажды пройдёт реабилитацию.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-gammi.jpg" alt="Гамми">
+                <h3>Гамми</h3>
+                <div class="cl-role">Кирими Цуба · официант и танцовщик</div>
+                <p>Энергичный и источающий харизму во все стороны. Язык подвешен отлично —
+                    заболтает кого угодно, мастерски скрывая, насколько ему отвратительно
+                    большинство клиентов. Работает на Хару, потому что здесь выгодно,
+                    а тот когда-то оказал парню огромную услугу. Обладает навыком взлома
+                    замков и угона машин — банде пригодится не раз.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-umma.jpg" alt="Умма">
+                <h3>Умма</h3>
+                <div class="cl-role">Ясучи Таро · танцовщик</div>
+                <p>Парень с идеальной фигурой, которой совершенно не стесняется. Не обладает
+                    большим умом, зато прекрасно двигается и умеет показывать фокусы.
+                    При необходимости утянет на себя взгляды всех клиенток — а иногда
+                    и клиентов. Карманными кражами владеет в совершенстве.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-mokko.jpg" alt="Мокко">
+                <h3>Мокко</h3>
+                <div class="cl-role">Аруто Мару · бармен</div>
+                <p>Прекрасный слушатель и добрый друг на вечер: психолог, личная жилетка
+                    и кто угодно за соответствующие деньги. В прошлом — человек, что
+                    марался в по-настоящему чёрных делах: под рубашкой скрываются тюремные
+                    наколки, а за плечами — связи по ту сторону закона.</p>
+            </div>
+            <div class="cl-card">
+                 <img class="cl-face" src="img/places/staff-gane.jpg" alt="Гане-гане">
+                <h3>Гане-гане</h3>
+                <div class="cl-role">Ирогане Тесай · начальник охраны</div>
+                <p>Мужчина сурового вида, отвечает за порядок и безопасность персонала
+                    и посетителей Второго Круга. В прошлом привлекался за незаконное
+                    изготовление и сбыт оружия. Годзилла у двери — это он.</p>
+            </div>
+        </div>
+
+        <div class="cl-owner">
+            <img src="img/places/hara.jpg" alt="Хара Казуя">
+            <div>
+                <h3>Acidose · Хара Казуя</h3>
+                <p>Владелец клуба и западный гонщик. Сахар с пеплом: за дверью с розовой
+                    вывеской — его правила, его скидки для своих и его старые долги.</p>
+                <div class="cl-fact">
+                    <span>район: <b>Запад</b></span>
+                    <span>принадлежность: <b>Шаманы</b></span>
+                    <span>по документам: <b>стриптиз-клуб</b></span>
+                </div>
+                <a href="#">Анкета гонщика</a>
+            </div>
+        </div>
+
+        <a class="ws-back" href="index.html">← Вернуться на карту</a>
+
+    </main>
+
+    <div class="cl-lightbox"><img src="" alt=""></div>
+
+    <script>
+        (function () {
+            const lb = document.querySelector('.cl-lightbox');
+            const lbImg = lb.querySelector('img');
+            document.querySelectorAll('.cl-gal img').forEach(img => {
+                img.addEventListener('click', () => {
+                    lbImg.src = img.currentSrc || img.src;
+                    lb.classList.add('is-open');
+                });
+            });
+            lb.addEventListener('click', () => {
+                lb.classList.remove('is-open');
+                lbImg.src = '';
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && lb.classList.contains('is-open')) {
+                    lb.classList.remove('is-open');
+                    lbImg.src = '';
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

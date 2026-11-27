@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Полярная звезда · Север</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="icon" type="image/png" href="img/emblems/sever.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            padding: 70px 0 40px;
+        }
+        .crumb {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+        }
+        .crumb:hover { color: #4FC3FF; }
+
+        h1 {
+            margin: 18px 0 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            letter-spacing: 3px;
+            color: #EAF6FF;
+            text-shadow:
+                0 0 4px rgba(255, 255, 255, 0.8),
+                0 0 18px rgba(79, 195, 255, 0.7),
+                0 0 44px rgba(30, 90, 255, 0.45);
+        }
+        .subtitle {
+            margin: 12px 0 0 2px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.7);
+        }
+
+        /* ---------- Баннер базы: место под твой арт ---------- */
+        .base-banner {
+            margin-top: 36px;
+            height: 300px;
+            border: 1px solid rgba(191, 217, 242, 0.25);
+            background:
+                linear-gradient(180deg, rgba(11, 12, 16, 0.2), rgba(11, 12, 16, 0.75)),
+                url('img/polaris-base.jpg') center 40% / cover no-repeat,
+                #12161F;
+            position: relative;
+        }
+        .base-banner .tag {
+            position: absolute;
+            left: 18px;
+            bottom: 14px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(234, 246, 255, 0.75);
+            border-left: 2px solid #4FC3FF;
+            padding-left: 10px;
+        }
+
+        /* ---------- Разделы ---------- */
+        section { margin-top: 56px; }
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .sec-head h2 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: #EAF6FF;
+            white-space: nowrap;
+        }
+        .sec-head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(79, 195, 255, 0.55), transparent);
+        }
+
+        .lead {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+        }
+        .lead + .lead { margin-top: 14px; }
+        .lead b { font-weight: 500; color: #EAF6FF; }
+
+        /* ---------- Зоны базы ---------- */
+        .zones {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .zone {
+            border: 1px solid rgba(191, 217, 242, 0.18);
+            border-left: 2px solid #4FC3FF;
+            padding: 16px 18px 18px;
+            background: rgba(16, 20, 30, 0.7);
+        }
+        .zone h3 {
+            margin: 0 0 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 12.5px;
+            letter-spacing: 1px;
+            color: #BFE3FF;
+        }
+        .zone p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: rgba(235, 235, 245, 0.72);
+        }
+
+
+
+        /* ---------- Цвета ---------- */
+        .palette { display: flex; gap: 10px; }
+        .swatch {
+            width: 72px;
+            height: 44px;
+            border: 1px solid rgba(235, 235, 245, 0.2);
+            position: relative;
+        }
+        .swatch span {
+            position: absolute;
+            left: 6px;
+            bottom: 4px;
+            font-size: 8.5px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.85);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* ---------- Хроника ---------- */
+        .chron-list { margin: 0; padding-left: 18px; }
+        .chron-list li {
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.8);
+        }
+        .chron-list b { font-weight: 500; color: #EAF6FF; }
+
+        /* ---------- Подвал ---------- */
+        footer {
+            margin-top: 70px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(191, 217, 242, 0.15);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.4);
+        }
+
+        @media (max-width: 720px) {
+            h1 { font-size: 30px; }
+            .zones { grid-template-columns: 1fr; }
+            .palette { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <a class="crumb" href="index.html">← НА КАРТУ</a>
+            <h1>Полярная звезда</h1>
+            <p class="subtitle">Север · высшее общество мира ночных гонок</p>
+        </header>
+
+        <!-- Баннер: положи арт в img/polaris-base.jpg, и он появится здесь -->
+        <div class="base-banner">
+            <div class="tag">БАЗА · АНГАР ЗА ФАСАДОМ ЗАБРОШЕННОГО ЗАВОДА</div>
+        </div>
+
+        <section>
+            <div class="sec-head"><h2>О БАНДЕ</h2></div>
+            <p class="lead">
+                Полярная звезда — это не просто гонщики. Это <b>высшее общество мира
+                ночных гонок</b>: инженеры, программисты и финансисты, чья работа
+                поддерживает непревзойдённое мастерство пилотов.
+            </p>
+            <p class="lead">
+                Они не гонятся за показухой. Их цель — <b>абсолютная победа</b>,
+                достигнутая за счёт интеллекта и технического превосходства. Машины
+                банды — шедевры, созданные по индивидуальным проектам, где выверена
+                каждая деталь.
+            </p>
+        </section>
+
+        <section>
+            <div class="sec-head"><h2>БАЗА</h2></div>
+            <p class="lead">
+                Ультрасовременный минималистичный ангар, скрытый за фасадом заброшенного
+                завода. Стерильная чистота, высокотехнологичное оснащение, на стенах —
+                интерактивные панели с телеметрией и прогнозами погоды. В воздухе — лёгкий
+                аромат дорогого масла и ионизированного воздуха.
+            </p>
+            <div class="zones">
+                <div class="zone">
+                    <h3>Зона аналитики</h3>
+                    <p>Большие интерактивные экраны: телеметрия, разбор заездов и разработка стратегий гонок.</p>
+                </div>
+                <div class="zone">
+                    <h3>Лаундж-зона</h3>
+                    <p>Минималистичная мебель, приглушённый свет. Здесь обсуждают стратегии и ведут деловые переговоры.</p>
+                </div>
+                <div class="zone">
+                    <h3>Гараж-зона</h3>
+                    <p>Яркий свет прожекторов и уникальные гоночные автомобили — машины будущего, изготовленные на заказ.</p>
+                </div>
+            </div>
+        </section>
+
+                <section>
+            <div class="sec-head"><h2>СОСТАВ</h2></div>
+            <div class="roster">
+                <a class="pcard" href="img/gang-sever/momoi-satsuki/">
+                    <img class="pcard-art" src="img/gang-sever/momoi.png" alt="Сацуки Момои">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Сацуки Момои</span>
+                        <span class="pcard-race">БЕЛАЯ ЮСТИЦИЯ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/furuhashi-kojiro/">
+                    <img class="pcard-art" src="img/gang-sever/furuhashi.png" alt="Коджиро Фурухаши">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Коджиро Фурухаши</span>
+                        <span class="pcard-race">ТЕНЬ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/kise-ryota/">
+                    <img class="pcard-art" src="img/gang-sever/kise.png" alt="Рёта Кисе">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Рёта Кисе</span>
+                        <span class="pcard-race">РАССВЕТ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/michael-kaiser/">
+                    <img class="pcard-art" src="img/gang-sever/kaiser.png" alt="Михаэль Кайзер">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Михаэль Кайзер</span>
+                        <span class="pcard-race">ГОЛУБАЯ РОЗА</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/rin-itoshi/">
+                    <img class="pcard-art" src="img/gang-sever/itoshi.png" alt="Рин Итоши">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Рин Итоши</span>
+                        <span class="pcard-race">СТРИКС</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/hanamiya-makoto/">
+                    <img class="pcard-art" src="img/gang-sever/hanamiya.png" alt="Макото Ханамия">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Макото Ханамия</span>
+                        <span class="pcard-race">ПАУК</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/saeko-tanaka/">
+                    <img class="pcard-art" src="img/gang-sever/tanaka.png" alt="Саэко Танака">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Саэко Танака</span>
+                        <span class="pcard-race">АЛАЯ БАБОЧКА</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/kuroo-tetsurou/">
+                    <img class="pcard-art" src="img/gang-sever/kuroo.png" alt="Тетсуро Куроо">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Тетсуро Куроо</span>
+                        <span class="pcard-race">ТУСКЛЫЙ СВЕТ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/kenma-kozume/">
+                    <img class="pcard-art" src="img/gang-sever/kozume.png" alt="Кенма Козуме">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Кенма Козуме</span>
+                        <span class="pcard-race">ОДИНОКИЙ КОГОТЬ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/akaashi-keiji/">
+                    <img class="pcard-art" src="img/gang-sever/akaashi.png" alt="Кейджи Акааши">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Кейджи Акааши</span>
+                        <span class="pcard-race">НЕЯСЫТЬ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/isagi-yoichi/">
+                    <img class="pcard-art" src="img/gang-sever/isagi.png" alt="Йоичи Исаги">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Йоичи Исаги</span>
+                        <span class="pcard-race">STARBOY</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/kuroko-tetsuya/">
+                    <img class="pcard-art" src="img/gang-sever/kuroko.png" alt="Тецуя Куроко">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Тецуя Куроко</span>
+                        <span class="pcard-race">ФАНТОМ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/haiba-lev/">
+                    <img class="pcard-art" src="img/gang-sever/lev-haiba.png" alt="Лев Хайба">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Лев Хайба</span>
+                        <span class="pcard-race">МОРОК</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/haiba-alisa/">
+                    <img class="pcard-art" src="img/gang-sever/alisa-haiba.png" alt="Алиса Хайба">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Алиса Хайба</span>
+                        <span class="pcard-race">МАРЕНА</span>
+                    </span>
+                </a>
+                                <a class="pcard" href="img/gang-sever/langa-hasegawa/">
+                    <img class="pcard-art" src="img/gang-sever/langa.png" alt="Ланга Хасэгава">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Ланга Хасэгава</span>
+                        <span class="pcard-race">SNOWBOUND EVE</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-sever/nash-gold-jr/">
+                    <img class="pcard-art" src="img/gang-sever/nesh.png" alt="Нэш Голд младший">
+                    <span class="pcard-emblem"><img src="img/emblems/sever.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Нэш Голд младший</span>
+                        <span class="pcard-race">БЕЛИАЛ</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+
+        <section>
+            <div class="sec-head"><h2>ЦВЕТА</h2></div>
+            <div class="palette">
+                <div class="swatch" style="background:#7FC8FF;"><span>голубой</span></div>
+                <div class="swatch" style="background:#EAF6FF;"><span>белый</span></div>
+                <div class="swatch" style="background:#6B6B75;"><span>серый</span></div>
+                <div class="swatch" style="background:#1E5AFF;"><span>синий</span></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="sec-head"><h2>ХРОНИКА СЕЗОНА</h2></div>
+            <ul class="chron-list">
+                <li><b>24.06</b> — Покер на базе «Полярной звезды»: конфликт участников, раскрыта вторая личность Красного дракона.</li>
+                <li><b>28.06</b> — Казино с Rainbow. Вечер на базе Севера: Rainbow оказался должен северному спонсору.</li>
+                <li><b>20.08</b> — День заездов: Рассвет выступал за Север в первом этапе, Белая Юстиция — во втором.</li>
+                <li><b>21.08</b> — Свидетель и поиски: Запад доверяет Северу, Белая Юстиция с Красным драконом ищут подрывника.</li>
+                <li><b>15.06</b> — Заезд Стрикс × Acidose: погоня; Стрикс избежал задержания и пропал — Запад объявил его предателем.
+                <li><b>20.08</b> — Подрыв базы Шаманов: напали неизвестные в форме северных — Запад ищет подрывника.
+                <li><b>16.09</b> — Щедрость Белой Юстиции: внесла штраф за Acidose и вытащила его из-под заключения.
+                <li><b>01.10</b> — Суд над Psychedelic: Белая Юстиция и Красный дракон осудили главу Юга.
+                <li><b>— НОВЫЙ ГОД —</b> 
+                <li><b>10.03</b> — Распятый Ямазаки: Белая Юстиция вычислила следующую цель убийцы и подозреваемого.
+                <li><b>20.03</b> — Погоня за тайным союзом: заезд с P10GY сорвала полиция — оба в реанимации; Север и Юг вместе разгадывают загадку трупов.
+
+            </ul>
+        </section>
+
+        <footer>GRAN TURISMO · СЕВЕР</footer>
+
+    </div>
+    <script>
+        document.querySelectorAll('.pcard-art, .pcard-emblem img').forEach(function (img) {
+            function fail() {
+                if (img.classList.contains('pcard-art')) {
+                    var card = img.closest('.pcard');
+                    if (card) card.classList.add('noimg');
+                }
+                img.remove();
+            }
+            if (img.complete && img.naturalWidth === 0) fail();
+            else img.addEventListener('error', fail);
+        });
+    </script>
+
+</body>
+</html>

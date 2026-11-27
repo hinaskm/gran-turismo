@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — Tokyo Streets</title>
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0A0E16;
+            color: #E8EDF4;
+            font-family: 'Manrope', sans-serif;
+        }
+        .ab-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+        }
+        .ab-topline {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #6E7B8C;
+            margin-bottom: 14px;
+        }
+        .ab-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(28px, 5vw, 44px);
+            text-transform: uppercase;
+            margin: 0 0 26px;
+        }
+        .ab-lead {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #C6D0DC;
+            margin: 0 0 44px;
+        }
+        .ab-lead b { color: #E8EDF4; }
+        .ab-gangs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .ab-gang {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 3px solid var(--gc);
+            border-radius: 10px;
+            padding: 20px 18px;
+            background: linear-gradient(160deg, rgba(255,255,255,0.03), transparent);
+        }
+        .ab-gang h3 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--gc);
+            margin: 0 0 8px;
+        }
+        .ab-gang p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #9AA6B4;
+            margin: 0;
+        }
+        .ab-block {
+            border-left: 3px solid #3B6FE0;
+            padding: 18px 22px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 28px;
+        }
+        .ab-block h4 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #E8EDF4;
+            margin: 0 0 10px;
+        }
+        .ab-block p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #B4BFCC;
+            margin: 0;
+        }
+        .ab-lore {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: #C6D0DC;
+        }
+        .ab-lore p { margin: 0 0 18px; }
+        .ab-fandoms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .ab-fandoms span {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-size: 13px;
+            color: #C6D0DC;
+        }
+        .ab-back {
+            display: inline-block;
+            margin-top: 50px;
+            font-size: 14px;
+            color: #6E7B8C;
+            text-decoration: none;
+            border-bottom: 1px dashed #6E7B8C;
+        }
+        .ab-back:hover { color: #E8EDF4; }
+    </style>
+</head>
+<body>
+
+    <div class="ab-wrap">
+
+        <div class="ab-topline">Tokyo Streets · ролевой проект</div>
+        <h1 class="ab-title">О нас</h1>
+
+        <p class="ab-lead">Это фанатская ролевая по вселенной уличных гонок — наша <b>альтернативная
+            вселенная (AU)</b>, где герои известных спортивных аниме живут на одну жизнь старше
+            канона: <b>+9 лет</b> к возрасту персонажей. Ночью Токио принадлежит не офисам
+            и не метро — улицы города поделены между тремя гоночными бандами, и каждая
+            считает себя лучшей.</p>
+
+        <div class="ab-gangs">
+            <div class="ab-gang" style="--gc:#8FC9F2;">
+                <h3>Полярная звезда · Север</h3>
+                <p>Холодный расчёт, технологии и статус. Сине-белая палитра района говорит
+                    сама за себя: здесь не кричат — здесь едут первыми.</p>
+            </div>
+            <div class="ab-gang" style="--gc:#FF5A36;">
+                <h3>Феникс · Юг</h3>
+                <p>Красный, розовый, оранжевый — пламя района. Скорость как образ жизни,
+                    азарт как топливо. Пылающий в скандалах и интригах Юг не остывает
+                    никогда.</p>
+            </div>
+            <div class="ab-gang" style="--gc:#9B7BE0;">
+                <h3>Шаманы · Запад</h3>
+                <p>Фиолетовый неон и зелёные тени. Запад — про дух, ритуалы улиц и репутацию:
+                    сюда приходят не за скоростью, а за силой влияния.</p>
+            </div>
+        </div>
+
+        <div class="ab-lore">
+            <p>Лето в Токио — время безумных гонок, где правила устанавливает лишь смелость
+                и желание победить! Три враждующих банды гонщиков, контролирующие районы
+                города, говорят об участии в смертельно опасном турнире, где на кону —
+                миллионы долларов и господство над улицами.</p>
+            <p>Между бандами царит постоянное напряжение, переходящее в мелкие стычки
+                и подставы. Каждая считает себя лучшей в своём районе и готова это доказать,
+                с большим азартом выезжая на городские улицы. Но настоящее испытание ждёт
+                смельчаков впереди.</p>
+            <p>Внезапно появляется таинственный организатор, предложивший бандам поучаствовать
+                в <b style="color:#E8EDF4;">«Королевской гонке»</b> — турнире, который определит
+                истинных королей города. Победитель получит двадцать миллионов долларов
+                и абсолютную власть над всем городом. Только самые смелые и ловкие смогут
+                пройти испытание и завоевать главный приз — славу и уважение.</p>
+            <p>Банды готовы на всё, чтобы доказать своё превосходство на дорогах. Силы равны,
+                ставки высоки — каждый из участников готов сделать всё, чтобы победить своих
+                соперников и стать королём ночных гонок. Им предстоит пройти через многочисленные
+                испытания, выжить и победить в гонке, где смерть может поджидать за каждым
+                поворотом.</p>
+            <p>Гонки становятся не только турниром, но и схваткой за власть, за долгожданное
+                признание и уважение. Каждый из участников испытывает на себе азарт и страх,
+                рискуя своей жизнью ради славы и победы. Кто станет победителем в этой
+                безумной и опасной игре на выживание?</p>
+            <p>Готовы ли вы стать частью этого адреналинового зрелища? Готовы ли погрузиться
+                в мир скорости, опасности и азарта, где каждое мгновение может стать
+                решающим? Подготовьтесь к тому, чтобы пройти через огонь и воду — и стать
+                легендой сумасшедших городских улиц Токио!</p>
+        </div>
+
+        <div class="ab-block">
+            <h4>Фандомы проекта</h4>
+            <div class="ab-fandoms">
+                <span>Blue Lock</span>
+                <span>Kuroko no Basket</span>
+                <span>Haikyuu!!</span>
+                <span>Free!</span>
+                <span>SK8 the Infinity</span>
+                <span>Yuri!!! on Ice</span>
+            </div>
+        </div>
+
+        <div class="ab-block">
+            <h4>Важно знать</h4>
+            <p>Действие происходит через 9 лет после событий канона — все персонажи взрослые.
+                Возраст каждой анкеты указан уже с этой поправкой. Нелегальные заезды,
+                территории и «Королевская гонка» — художественный вымысел проекта.</p>
+        </div>
+
+        <a class="ab-back" href="index.html">← Вернуться на карту города</a>
+
+    </div>
+
+</body>
+</html>

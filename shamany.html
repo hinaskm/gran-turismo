@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Шаманы · Запад</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="icon" type="image/png" href="img/emblems/zapad.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            padding: 70px 0 40px;
+        }
+        .crumb {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+        }
+        .crumb:hover { color: #E8C55A; }
+
+        h1 {
+            margin: 18px 0 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            letter-spacing: 3px;
+            color: #FFF6E0;
+            text-shadow:
+                0 0 4px rgba(255, 255, 255, 0.8),
+                0 0 18px rgba(232, 197, 90, 0.65),
+                0 0 44px rgba(123, 47, 190, 0.55);
+        }
+        .subtitle {
+            margin: 12px 0 0 2px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.7);
+        }
+
+        /* ---------- Баннер базы ---------- */
+        .base-banner {
+            margin-top: 36px;
+            height: 300px;
+            border: 1px solid rgba(232, 197, 90, 0.3);
+            background:
+                linear-gradient(180deg, rgba(11, 12, 16, 0.2), rgba(11, 12, 16, 0.75)),
+                url('img/shamany-base.jpg') center 40% / cover no-repeat,
+                #17120C;
+            position: relative;
+        }
+        .base-banner .tag {
+            position: absolute;
+            left: 18px;
+            bottom: 14px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(255, 246, 224, 0.75);
+            border-left: 2px solid #E8C55A;
+            padding-left: 10px;
+        }
+
+        /* ---------- Разделы ---------- */
+        section { margin-top: 56px; }
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .sec-head h2 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: #FFF6E0;
+            white-space: nowrap;
+        }
+        .sec-head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(232, 197, 90, 0.55), transparent);
+        }
+
+        .lead {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+        }
+        .lead + .lead { margin-top: 14px; }
+        .lead b { font-weight: 500; color: #FFF6E0; }
+
+        /* ---------- Зоны базы ---------- */
+        .zones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+        .zone {
+            border: 1px solid rgba(232, 197, 90, 0.18);
+            border-left: 2px solid #E8C55A;
+            padding: 16px 18px 18px;
+            background: rgba(20, 16, 10, 0.7);
+        }
+        .zone h3 {
+            margin: 0 0 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 12.5px;
+            letter-spacing: 1px;
+            color: #F5DE9C;
+        }
+        .zone p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: rgba(235, 235, 245, 0.72);
+        }
+
+
+        /* ---------- Цвета ---------- */
+        .palette { display: flex; gap: 10px; }
+        .swatch {
+            width: 72px;
+            height: 44px;
+            border: 1px solid rgba(235, 235, 245, 0.2);
+            position: relative;
+        }
+        .swatch span {
+            position: absolute;
+            left: 6px;
+            bottom: 4px;
+            font-size: 8.5px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.85);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* ---------- Хроника ---------- */
+        .chron-list { margin: 0; padding-left: 18px; }
+        .chron-list li {
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.8);
+        }
+        .chron-list b { font-weight: 500; color: #FFF6E0; }
+
+        /* ---------- Подвал ---------- */
+        footer {
+            margin-top: 70px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(232, 197, 90, 0.15);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.4);
+        }
+
+        @media (max-width: 720px) {
+            h1 { font-size: 30px; }
+            .zones { grid-template-columns: 1fr; }
+            .palette { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <a class="crumb" href="index.html">← НА КАРТУ</a>
+            <h1>Шаманы</h1>
+            <p class="subtitle">Запад · уличные легенды, чтущие традиции тюнинга и скорости</p>
+        </header>
+
+        <!-- Арт базы: положи картинку в img/shamany-base.jpg, и она появится здесь -->
+        <div class="base-banner">
+            <div class="tag">БАЗА · СКЛАД В ПРОМЫШЛЕННОЙ ЗОНЕ</div>
+        </div>
+
+        <section>
+            <div class="sec-head"><h2>О БАНДЕ</h2></div>
+            <p class="lead">
+                Шаманы — это не просто гонщики. Это <b>уличные легенды</b>, энтузиасты,
+                которые разбираются в машинах как никто другой. Они проводят целые дни
+                в гараже, тюнингуя своих «железных коней».
+            </p>
+            <p class="lead">
+                Здесь ценят <b>мастерство, знание техники и любовь к скорости</b>. Они гоняют
+                ради удовольствия, адреналина и доказательства собственного умения. Их
+                автомобили — кастомные шедевры, сделанные своими руками: культовые модели,
+                затюненные до неузнаваемости — с аэродинамическими обвесами, спойлерами,
+                неоновой подсветкой, мощными двигателями и прокачанной подвеской.
+            </p>
+            <p class="lead">
+                В общении Шаманы просты и прямы — на «ты», со сленгом и профессиональной
+                лексикой, часто спорят и подшучивают друг над другом. За бандой тянется
+                репутация <b>лучших механиков и тюнеров города</b>, известных мастерством
+                в тюнинге, любовью к дрифту и уличным гонкам.
+            </p>
+        </section>
+
+        <section>
+            <div class="sec-head"><h2>БАЗА</h2></div>
+            <p class="lead">
+                Огромный полузаброшенный склад в промышленной зоне, превращённый в настоящий
+                рай для автолюбителей. Внутри царит атмосфера страсти к машинам и запах
+                бензина: стены украшены плакатами с моделями машин, инструментами и запасными
+                частями.
+            </p>
+            <p class="lead">
+                <b>20.08 базу подорвали</b> нападавшие в форме северных — но склад отстроили
+                заново руками самих Шаманов. Кто разбирается в железе, тот и восстановит своё
+                логово.
+            </p>
+            <div class="zones">
+                <div class="zone">
+                    <h3>Общий гараж</h3>
+                    <p>Верстаки, инструменты, подъёмники и огромное количество запчастей. Сердце базы.</p>
+                </div>
+                <div class="zone">
+                    <h3>Мастерская</h3>
+                    <p>Сложное оборудование для тюнинга двигателей и шасси — здесь рождаются кастомные шедевры.</p>
+                </div>
+                <div class="zone">
+                    <h3>Зона отдыха</h3>
+                    <p>Диваны, телевизор и игровые приставки: расслабиться и поделиться впечатлениями от гонок.</p>
+                </div>
+                <div class="zone">
+                    <h3>Гоночный трек</h3>
+                    <p>Небольшой трек на заднем дворе — тренировки и импровизированные заезды в любой момент.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+                    <section>
+            <div class="sec-head"><h2>СОСТАВ</h2></div>
+            <div class="roster" style="--gang:#E8C55A; --gang-soft:rgba(232,197,90,0.40); --gang-line:rgba(232,197,90,0.30); --gang-glow:rgba(232,197,90,0.22); --gang-deep:rgba(96,66,12,0.94);">
+                <a class="pcard chief" href="img/gang-zapad/haizaki-shogo/">
+                    <img class="pcard-art" src="img/gang-zapad/haizaki.png" alt="Шого Хайзаки">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Шого Хайзаки</span>
+                        <span class="pcard-race">СЕРАЯ ЖЕСТОКОСТЬ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-zapad/hara-kazuya/">
+                    <img class="pcard-art" src="img/gang-zapad/hara.png" alt="Казуя Хара">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Казуя Хара</span>
+                        <span class="pcard-race">ACIDOSE</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-zapad/tsugawa-tomoki/">
+                    <img class="pcard-art" src="img/gang-zapad/tsugawa.png" alt="Томоки Цугава">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Томоки Цугава</span>
+                        <span class="pcard-race">КУКУРУЗО</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-zapad/yamaguchi-tadashi/">
+                    <img class="pcard-art" src="img/gang-zapad/yamaguchi.png" alt="Тадаши Ямагучи">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Тадаши Ямагучи</span>
+                        <span class="pcard-race">ПАНК</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-zapad/sakurai-ryo/">
+                    <img class="pcard-art" src="img/gang-zapad/sakurai.png" alt="Рё Сакурай">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Рё Сакурай</span>
+                        <span class="pcard-race">ВЕРБЕНА</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-zapad/hitoka-yachi/">
+                    <img class="pcard-art" src="img/gang-zapad/yachi.png" alt="Хитока Ячи">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Хитока Ячи</span>
+                        <span class="pcard-race">ПРИНЦЕССА</span>
+                    </span>
+                </a>
+                <a class="pcard" href="#">
+                    <img class="pcard-art" src="img/gang-zapad/aomine.png" alt="Дайки Аомине">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Дайки Аомине</span>
+                        <span class="pcard-race">ПУМА</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-zapad/yamazaki-hiroshi/">
+                    <img class="pcard-art" src="img/gang-zapad/yamazaki.png" alt="Хироши Ямазаки">
+                    <span class="pcard-emblem"><img src="img/emblems/zapad.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Хироши Ямазаки</span>
+                        <span class="pcard-race">ХИМЕЙЕР</span>
+                    </span>
+                </a>
+
+            </div>
+        </section>
+
+        <section>
+            <div class="sec-head"><h2>ЦВЕТА</h2></div>
+            <div class="palette">
+                <div class="swatch" style="background:#7B2FBE;"><span>фиолетовый</span></div>
+                <div class="swatch" style="background:#E8C55A;"><span>золотой</span></div>
+                <div class="swatch" style="background:#8B5A3A;"><span>коричневый</span></div>
+                <div class="swatch" style="background:#3BA55D;"><span>зелёный</span></div>
+            </div>
+        </section>
+
+                <section>
+            <div class="sec-head"><h2>ХРОНИКА СЕЗОНА</h2></div>
+            <ul class="chron-list">
+                <li><b>15.06</b> — Погоня Стрикса и Acidose: Acidose ранен огнестрельным и задержан до разбирательства, Стрикс объявлен Западом предателем.</li>
+                <li><b>16.09</b> — Белая Юстиция внесла штраф за Acidose и вытащила его из-под заключения — официально «чтобы Запад был должен Северу», на деле из дружбы с шаманом. Acidose проходит лечение.</li>
+                <li><b>20.08</b> — День заездов: Запад выставил Ики в первом этапе и Жалящую пчелу во втором — пчела победила.</li>
+                <li><b>20.08</b> — Подрыв базы Шаманов: нападавшие в форме северных, задержавшийся Гепард видел лицо одного из них.</li>
+                <li><b>21.08</b> — Свидетель и поиски: Запад решил защищать Гепарда, Жалящая пчела передала сведения Белой Юстиции.</li>
+                <li><b>29.09</b> — Тихая война Psychedelic: люди Кудо попытались добраться до Гепарда — нападающих поймали, свидетель спасён, но Гепард попал в больницу с незначительными ранами.</li>
+                <li><b>01.10</b> — Суд над Psychedelic: глава Юга осуждён. На Западе сменён глава, не уберёгший банду, — новым стал Серая жестокость.</li>
+                <li><b>— НОВЫЙ ГОД —</b></li>
+                <li><b>15.02</b> — База Шаманов восстановлена после подрыва.</li>
+                <li><b>03.03</b> — Находка на свалке: Серая жестокость нашёл пропавшего неделю назад Гепарда — мёртвого. Западные поспешно и неумело перенесли тело подальше от базы; Серая жестокость оставил на нём следы. Никто не понимает, что произошло.</li>
+                <li><b>02.04</b> — Разгромлен бар «Haven»: заведение вместе с владельцем Velvet уничтожено под раннее утро. Юг заверяет, что это не он.</li>
+            </ul>
+        </section>
+
+
+        <footer>GRAN TURISMO · ЗАПАД</footer>
+
+    </div>
+    <script>
+        document.querySelectorAll('.pcard-art, .pcard-emblem img').forEach(function (img) {
+            function fail() {
+                if (img.classList.contains('pcard-art')) {
+                    var card = img.closest('.pcard');
+                    if (card) card.classList.add('noimg');
+                }
+                img.remove();
+            }
+            if (img.complete && img.naturalWidth === 0) fail();
+            else img.addEventListener('error', fail);
+        });
+    </script>
+
+</body>
+</html>

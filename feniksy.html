@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фениксы · Юг</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="img/emblems/feniksy.png">
+    <link rel="stylesheet" href="css/cards.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            padding: 70px 0 40px;
+        }
+        .crumb {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+        }
+        .crumb:hover { color: #FF7A1A; }
+
+        h1 {
+            margin: 18px 0 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            letter-spacing: 3px;
+            color: #FFEFE0;
+            text-shadow:
+                0 0 4px rgba(255, 255, 255, 0.8),
+                0 0 18px rgba(255, 122, 26, 0.75),
+                0 0 44px rgba(255, 79, 83, 0.55);
+        }
+        .subtitle {
+            margin: 12px 0 0 2px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.7);
+        }
+
+        /* ---------- Баннер базы ---------- */
+        .base-banner {
+            margin-top: 36px;
+            height: 300px;
+            border: 1px solid rgba(255, 122, 26, 0.3);
+            background:
+                linear-gradient(180deg, rgba(11, 12, 16, 0.2), rgba(11, 12, 16, 0.75)),
+                url('img/feniksy-base.jpg') center 40% / cover no-repeat,
+                #1A0F08;
+            position: relative;
+        }
+        .base-banner .tag {
+            position: absolute;
+            left: 18px;
+            bottom: 14px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(255, 239, 224, 0.75);
+            border-left: 2px solid #FF7A1A;
+            padding-left: 10px;
+        }
+
+        /* ---------- Разделы ---------- */
+        section { margin-top: 56px; }
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .sec-head h2 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: #FFEFE0;
+            white-space: nowrap;
+        }
+        .sec-head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 122, 26, 0.55), transparent);
+        }
+
+        .lead {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+        }
+        .lead + .lead { margin-top: 14px; }
+        .lead b { font-weight: 500; color: #FFEFE0; }
+
+        /* ---------- Зоны базы ---------- */
+        .zones {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+        .zone {
+            border: 1px solid rgba(255, 122, 26, 0.18);
+            border-left: 2px solid #FF7A1A;
+            padding: 16px 18px 18px;
+            background: rgba(26, 15, 8, 0.7);
+        }
+        .zone h3 {
+            margin: 0 0 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 12.5px;
+            letter-spacing: 1px;
+            color: #FFC59C;
+        }
+        .zone p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: rgba(235, 235, 245, 0.72);
+        }
+
+
+        /* ---------- Цвета ---------- */
+        .palette { display: flex; gap: 10px; }
+        .swatch {
+            width: 72px;
+            height: 44px;
+            border: 1px solid rgba(235, 235, 245, 0.2);
+            position: relative;
+        }
+        .swatch span {
+            position: absolute;
+            left: 6px;
+            bottom: 4px;
+            font-size: 8.5px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.85);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* ---------- Хроника ---------- */
+        .chron-list { margin: 0; padding-left: 18px; }
+        .chron-list li {
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.8);
+        }
+        .chron-list b { font-weight: 500; color: #FFEFE0; }
+
+        /* ---------- Подвал ---------- */
+        footer {
+            margin-top: 70px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 122, 26, 0.15);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.4);
+        }
+
+        @media (max-width: 720px) {
+            h1 { font-size: 30px; }
+            .zones { grid-template-columns: 1fr; }
+            .palette { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <a class="crumb" href="index.html">← НА КАРТУ</a>
+            <h1>Фениксы</h1>
+            <p class="subtitle">Юг · команда молодых гениев, чьи умы не знают границ</p>
+        </header>
+
+        <!-- Арт базы: положи картинку в img/feniksy-base.jpg, и она появится здесь -->
+        <div class="base-banner">
+            <div class="tag">БАЗА · КОВОРКИНГ В ТЕХНОЛОГИЧЕСКОМ ПАРКЕ</div>
+        </div>
+
+        <section>
+            <div class="sec-head"><h2>О БАНДЕ</h2></div>
+            <p class="lead">
+                Фениксы — это не просто гонщики. Это <b>команда молодых и амбициозных
+                гениев</b>: студенты, выпускники и стартаперы, которые разрабатывают
+                новые технологии для гонок.
+            </p>
+            <p class="lead">
+                Искусственный интеллект и машинное обучение анализируют данные и создают
+                стратегии заездов. Они гоняют не только ради адреналина, но и ради того,
+                чтобы <b>доказать своё превосходство над Севером</b>. Их автомобили —
+                прототипы, разработанные с нуля: 3D-печать, лёгкие материалы, передовые
+                системы управления. Машины из будущего.
+            </p>
+            <p class="lead">
+                Общаются на профессиональном сленге, техническими терминами и научными
+                теориями — и постоянно спорят, обсуждая новые идеи. За Фениксами тянется
+                репутация <b>«мозгового центра»</b>, способного перевернуть мир ночных
+                гонок и свергнуть гегемонию Севера.
+            </p>
+        </section>
+
+        <section>
+            <div class="sec-head"><h2>БАЗА</h2></div>
+            <p class="lead">
+                Современный коворкинг в технологическом парке. Интерьер в стиле хай-тек:
+                стеклянные стены, интерактивные доски, 3D-принтеры и роботы-помощники.
+                Атмосфера креативности, инноваций и конкуренции.
+            </p>
+            <div class="zones">
+                <div class="zone">
+                    <h3>Лаборатория</h3>
+                    <p>Сложное оборудование для прототипирования, тестирования и анализа данных.</p>
+                </div>
+                <div class="zone">
+                    <h3>Зона отдыха</h3>
+                    <p>Удобные кресла, настольные игры и приставки — расслабиться и пообщаться.</p>
+                </div>
+                <div class="zone">
+                    <h3>Испытательный полигон</h3>
+                    <p>Собственный полигон на крыше здания, где испытывают свои разработки.</p>
+                </div>
+            </div>
+        </section>
+
+                <section>
+            <div class="sec-head"><h2>СОСТАВ</h2></div>
+            <div class="roster" style="--gang:#FF7A1A; --gang-soft:rgba(255,122,26,0.40); --gang-line:rgba(255,122,26,0.30); --gang-glow:rgba(255,122,26,0.22); --gang-deep:rgba(110,42,6,0.94);">
+                <a class="pcard chief" href="img/gang-yug/rainbow/">
+                    <img class="pcard-art" src="img/gang-yug/nijimura.png" alt="Шузо Ниджимура">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Шузо Ниджимура</span>
+                        <span class="pcard-race">RAINBOW</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/itoshi-sae/">
+                    <img class="pcard-art" src="img/gang-yug/itoshi.png" alt="Саэ Итоши">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Саэ Итоши</span>
+                        <span class="pcard-race">P10GY</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/mikage-reo/">
+                    <img class="pcard-art" src="img/gang-yug/mikage.png" alt="Рео Микаге">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Рео Микаге</span>
+                        <span class="pcard-race">REVERSOFMIRROR_14</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/udai-tenma/">
+                    <img class="pcard-art" src="img/gang-yug/udai.png" alt="Тенма Удай">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Тенма Удай</span>
+                        <span class="pcard-race">ВОРОН</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/nagi-seishiro/">
+                    <img class="pcard-art" src="img/gang-yug/nagi.png" alt="Сейширо Наги">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Сейширо Наги</span>
+                        <span class="pcard-race">CHEATER</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/akira-kunimi/">
+                    <img class="pcard-art" src="img/gang-yug/kunimi.png" alt="Акира Куними">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Акира Куними</span>
+                        <span class="pcard-race">NIGHT</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/kunigami-rensuke/">
+                    <img class="pcard-art" src="img/gang-yug/kunigami.png" alt="Ренске Кунигами">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Ренске Кунигами</span>
+                        <span class="pcard-race">ГИЕНА</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/konoha-akinori/">
+                    <img class="pcard-art" src="img/gang-yug/konoha.png" alt="Акинори Коноха">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Акинори Коноха</span>
+                        <span class="pcard-race">ЗВЕЗДНЫЙ ДОЖДЬ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/yaku-morisuke/">
+                    <img class="pcard-art" src="img/gang-yug/yaku.png" alt="Мориске Яку">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Мориске Яку</span>
+                        <span class="pcard-race">МАЛЫШ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/bokuto-kotaro/">
+                    <img class="pcard-art" src="img/gang-yug/bokuto.png" alt="Котаро Бокуто">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Котаро Бокуто</span>
+                        <span class="pcard-race">БЕРСЕРК</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/daisho-suguru/">
+                    <img class="pcard-art" src="img/gang-yug/daisho.png" alt="Сугуру Дайшо">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Сугуру Дайшо</span>
+                        <span class="pcard-race">НУРЭ</span>
+                    </span>
+                </a>
+                <a class="pcard" href="img/gang-yug/bunny-iglesias/">
+                    <img class="pcard-art" src="img/gang-yug/bunny.png" alt="Банни Иглесиас">
+                    <span class="pcard-emblem"><img src="img/emblems/feniksy.png" alt=""></span>
+                    <span class="pcard-text">
+                        <span class="pcard-name">Банни Иглесиас</span>
+                        <span class="pcard-race">ШРАМ</span>
+                    </span>
+                </a>
+
+            </div>
+        </section>
+
+
+        <section>
+            <div class="sec-head"><h2>ЦВЕТА</h2></div>
+            <div class="palette">
+                <div class="swatch" style="background:#FF7A1A;"><span>оранжевый</span></div>
+                <div class="swatch" style="background:#FF4F53;"><span>красный</span></div>
+                <div class="swatch" style="background:#F2A7C3;"><span>розовый</span></div>
+                <div class="swatch" style="background:#FFD100;"><span>жёлтый</span></div>
+            </div>
+        </section>
+
+                <section>
+            <div class="sec-head"><h2>ХРОНИКА СЕЗОНА</h2></div>
+            <ul class="chron-list">
+                <li><b>25.06</b> — Казино: Аки Мейнагоро предложил Ямазаки игру и контракт. Тот подписал: 100 000 $ долга или отработка поручениями.</li>
+                <li><b>19.07</b> — Союз P10GY × Rainbow: южный гонщик по своей инициативе вышел на главу Фениксов и предоставил запись разговора с Psychedelic — глава Юга готов идти по головам ради господства над всеми районами. Союз заключён против Psychedelic.</li>
+                <li><b>19.08</b> — Разговор Psychedelic и Rainbow: трещина в Фениксов. Psychedelic настаивал на победе Юга любой ценой — Rainbow не принял принцип «цель оправдывает средства».</li>
+                <li><b>20.08</b> — День заездов: Rainbow победил в первом этапе, забрав машины проигравших, и выиграл финал против Жалящей пчелы. Юг получил право продиктовать правила, по которым решится конфликт Севера и Запада.</li>
+                <li><b>16.09</b> — Psychedelic следит за Западом, но среди северных у него нет своих людей — альянс против него складывается вслепую. Через крысу среди Шаманов Кудо узнал о свидетеле подрыва базы.</li>
+                <li><b>29.09</b> — Тихая война Psychedelic: Ямазаки получил приказ устранить Rainbow — тому подрезали тормоза, Rainbow в больнице. P10GY вынужденно покидает Японию и уезжает в Испанию. Внутренний конфликт в Фениксах разгорается.</li>
+                <li><b>01.10</b> — Суд над Psychedelic: Белая Юстиция и Красный дракон собрали доказательства — глава Юга отстранён и осуждён. Новым главой стал Шузо Ниджимура.</li>
+                <li><b>— НОВЫЙ ГОД —</b></li>
+                <li><b>10.03</b> — Распятый Ямазаки: гонщика Юга нашли мёртвым на стене напротив базы Фениксов, с посланием гонщикам. P10GY и Белая Юстиция независимо вычислили следующую цель убийцы и подозреваемого. В городе второй труп.</li>
+                <li><b>20.03</b> — Погоня за тайным союзом: заезд P10GY и Белой Юстиции сорвала полиция — оба оказались в реанимации. Север и Юг договорились вместе разгадывать загадку трупов.</li>
+            </ul>
+        </section>
+
+
+        <footer>GRAN TURISMO · ЮГ</footer>
+
+    </div>
+    <script>
+        document.querySelectorAll('.pcard-art, .pcard-emblem img').forEach(function (img) {
+            function fail() {
+                if (img.classList.contains('pcard-art')) {
+                    var card = img.closest('.pcard');
+                    if (card) card.classList.add('noimg');
+                }
+                img.remove();
+            }
+            if (img.complete && img.naturalWidth === 0) fail();
+            else img.addEventListener('error', fail);
+        });
+    </script>
+
+</body>
+</html>

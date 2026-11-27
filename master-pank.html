@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастерская Панка · Запад — Gran Turismo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+        }
+        .ws-hero {
+            position: relative;
+            height: 44vh;
+            min-height: 300px;
+            background: url('img/places/master-pank.jpg') center 40% / cover no-repeat;
+        }
+        .ws-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,12,16,0.35) 0%, rgba(11,12,16,0.1) 40%, rgba(11,12,16,1) 100%);
+        }
+        .ws-title {
+            position: absolute;
+            left: 30px;
+            bottom: 26px;
+            z-index: 2;
+        }
+        .ws-title small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: rgba(235, 235, 245, 0.55);
+            margin-bottom: 8px;
+        }
+        .ws-title h1 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(24px, 4.5vw, 40px);
+            letter-spacing: 2px;
+            color: #EDEDF2;
+        }
+        .ws-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+        .ws-lead {
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+            border-left: 2px solid #B96BEB;
+            padding-left: 20px;
+            margin: 0 0 40px;
+        }
+        .ws-body p {
+            font-size: 15.5px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.75);
+            margin: 0 0 18px;
+        }
+        .ws-owner {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            border: 1px solid rgba(235, 235, 245, 0.14);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin: 44px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .ws-owner img {
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex: 0 0 auto;
+        }
+        .ws-owner h3 {
+            margin: 0 0 6px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .ws-owner p {
+            margin: 0 0 10px;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.7);
+        }
+        .ws-owner a {
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #9FB6D9;
+            text-decoration: none;
+            border-bottom: 1px dashed #9FB6D9;
+        }
+        .ws-owner a:hover { color: #EDEDF2; }
+        .ws-fact {
+            display: flex;
+            gap: 14px;
+            margin-top: 8px;
+            font-size: 12.5px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.45);
+        }
+        .ws-fact span b { color: rgba(235, 235, 245, 0.75); font-weight: 500; }
+        .ws-back {
+            display: inline-block;
+            margin-top: 40px;
+            font-size: 14px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(235, 235, 245, 0.45);
+        }
+        .ws-back:hover { color: #EDEDF2; }
+        @media (max-width: 640px) {
+            .ws-title { left: 16px; right: 16px; }
+            .ws-owner { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="ws-hero">
+        <div class="ws-title">
+            <small>ЗАПАД · ИТАБАСИ · ШАМАНЫ</small>
+            <h1>Мастерская Панка</h1>
+        </div>
+    </header>
+
+    <main class="ws-wrap">
+
+        <p class="ws-lead">Просторное помещение с высокими потолками и широкими воротами
+            больше напоминает гараж мечты автомобильного энтузиаста, чем обычный сервис.</p>
+
+        <div class="ws-body">
+            <p>Мастерская Тадаши расположилась в одном из промышленных кварталов на самом
+                краю Токио. Здесь достаточно места для нескольких проектов одновременно:
+                подъёмники заняты клиентскими машинами, в стороне ждут своей очереди
+                разобранные двигатели, а вдоль стен внешне хаотично, но на деле в своём
+                порядке расставлены инструменты и оборудование.</p>
+            <p>У входа обустроена небольшая зона отдыха с диваном и журнальным столиком,
+                где можно обсудить очередную идею или просто перевести дух за чашкой кофе.
+                Рядом — рабочий стол механика: место, где среди чертежей, каталогов запчастей
+                и заметок рождаются новые проекты.</p>
+            <p>Несмотря на размеры и современное оснащение, мастерская сохраняет ощущение
+                чего-то личного. Каждая деталь здесь появилась не случайно, а за каждым
+                автомобилем стоит своя история. Это место, которое «Панк» создавал годами,
+                вкладывая в него не только деньги и силы, но и любовь к своему делу.</p>
+        </div>
+
+        <div class="ws-owner">
+            <img src="img/places/pank.jpg" alt="Тадаши Ямагути">
+            <div>
+                <h3>Панк · Тадаши Ямагучи</h3>
+                <p>Владелец и единственный механик мастерской. От тюнинга до серьёзного
+                    ремонта — если машину можно спасти, её спасут здесь.</p>
+                <div class="ws-fact">
+                    <span>район: <b>Итабаси, край Токио</b></span>
+                    <span>принадлежность: <b>Шаманы</b></span>
+                </div>
+                <a href="img/gang-zapad/yamaguchi-tadashi/">Анкета гонщика</a>
+            </div>
+        </div>
+
+        <a class="ws-back" href="index.html">← Вернуться на карту</a>
+
+    </main>
+
+</body>
+</html>

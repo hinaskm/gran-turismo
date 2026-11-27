@@ -1,0 +1,154 @@
+/* ---------- Карточки гонщиков (общие) ---------- */
+.roster {
+    --gang: #4FC3FF;
+    --gang-soft: rgba(79, 195, 255, 0.40);
+    --gang-line: rgba(79, 195, 255, 0.30);
+    --gang-glow: rgba(79, 195, 255, 0.22);
+    --gang-deep: rgba(14, 58, 92, 0.94);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 18px;
+    margin-top: 26px;
+}
+.pcard {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 8;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gang-line);
+    background: #101218;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.pcard:hover {
+    transform: translateY(-5px);
+    border-color: var(--gang);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 6px 26px var(--gang-glow);
+}
+.pcard-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pcard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(11, 12, 16, 0) 36%,
+        rgba(11, 12, 16, 0.45) 64%,
+        var(--gang-deep) 100%);
+    pointer-events: none;
+}
+
+
+.pcard-emblem {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: rgba(11, 12, 16, 0.45);
+    border: 1px solid var(--gang-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.pcard-emblem img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+}
+
+.pcard-text {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 11px;
+    z-index: 2;
+}
+.pcard-name {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+.pcard-race {
+    display: block;
+    margin-top: 4px;
+    padding-top: 5px;
+    border-top: 1px solid var(--gang-line);
+    font-family: 'Jura', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.92);
+}
+@media (max-width: 720px) {
+    .roster { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pcard-emblem { width: 28px; height: 28px; }
+    .pcard-name { font-size: 11.5px; }
+    .pcard-race { font-size: 9px; letter-spacing: 1.5px; }
+}
+
+/* ---------- Заглушка вместо отсутствующего арта ---------- */
+.pcard.noimg::before {
+    content: 'АРТ ОЖИДАЕТСЯ';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 76px;
+    font-family: 'Jura', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gang);
+    background:
+        radial-gradient(circle 40px at 50% 34%, rgba(235, 235, 245, 0.07) 99%, transparent 100%),
+        radial-gradient(ellipse 112px 64px at 50% 57%, rgba(235, 235, 245, 0.05) 99%, transparent 100%);
+    pointer-events: none;
+}
+/* ---------- Карточка главы ---------- */
+.pcard.chief {
+    border-color: var(--gang);
+    box-shadow: 0 0 0 1px var(--gang-glow), 0 0 22px var(--gang-glow);
+}
+.pcard.chief .pcard-name::after {
+    content: ' ♛';
+    color: var(--gang);
+    font-size: 0.85em;
+}
+
+/* === Вне игры: карточки скрыты на всех страницах.
+       Когда придёт новый игрок — удалить строку и заменить арт === */
+.pcard:has(img[src*="aomine"]) { display: none; }
+
+.b-strix    { color: #8FB2FF; border-color: #33518F; }
+.b-acidose  { color: #9FE86B; border-color: #4E8F2A; }
+.b-akki     { color: #F2F2F5; border-color: rgba(235, 235, 245, 0.75); }
+.b-akki-2   { color: #D9D9DE; border-color: rgba(235, 235, 245, 0.45); border-style: dashed; }
+.b-momoi    { color: #7FD8FF; border-color: #2E7EA8; }
+.b-rainbow  { color: #FF8A8E; border-color: #C8363B; }
+.b-yamazaki { color: #FFB27A; border-color: #C86A2A; }
+.b-psy      { color: #FF5A5A; border-color: #8F1E1E; }
+.b-rassvet  { color: #7FC8FF; border-color: #2E7EA8; }
+.b-pchela   { color: #FFD95A; border-color: #B89A2A; }
+.b-iki      { color: #7AE8D8; border-color: #2A8F80; }
+.b-gepard   { color: #D8D8C0; border-color: #8F8F60; }
+.b-p10gy    { color: #F2A7C3; border-color: #A85472; }
+.b-velvet   { color: #E8C55A; border-color: #8F7A2A; }
+.b-haizaki  { color: #B9A3E8; border-color: #4A2E7A; }
+.b-bluerose { color: #4CC9F0; border-color: #1F7FB8; }

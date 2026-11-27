@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Контакты · Gran Turismo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+            font-weight: 300;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            padding: 70px 0 40px;
+        }
+        .crumb {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+        }
+        .crumb:hover { color: #E8C55A; }
+
+        h1 {
+            margin: 18px 0 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 44px;
+            letter-spacing: 3px;
+            color: #FFF6E0;
+            text-shadow:
+                0 0 4px rgba(255, 255, 255, 0.8),
+                0 0 18px rgba(232, 197, 90, 0.65),
+                0 0 44px rgba(123, 47, 190, 0.4);
+        }
+        .subtitle {
+            margin: 12px 0 0 2px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.7);
+        }
+
+        /* ---------- Карточки-сертификаты ---------- */
+        .id-card {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            margin-bottom: 26px;
+            border: 1px solid var(--acc-soft);
+            border-radius: 14px;
+            background: rgba(13, 13, 16, 0.9);
+            overflow: hidden;
+            min-height: 300px;
+        }
+
+        /* Арт слева */
+        .id-art {
+            position: relative;
+            flex: 0 0 46%;
+            min-height: 300px;
+            background:
+                linear-gradient(90deg, rgba(11, 12, 16, 0) 55%, rgba(13, 13, 16, 0.95) 100%),
+                var(--art) center 20% / cover no-repeat;
+        }
+        .id-art::after {
+            /* цветная дымка поверх арта в цвет карточки */
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 40%, var(--acc-glow) 130%);
+            pointer-events: none;
+        }
+
+        /* Информационная половина */
+        .id-info {
+            flex: 1;
+            padding: 26px 28px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .id-topline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 10.5px;
+            letter-spacing: 2.5px;
+            color: var(--acc);
+        }
+        .id-topline::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--acc-soft), transparent);
+        }
+        .id-stars { letter-spacing: 4px; color: var(--acc); font-size: 11px; }
+
+        /* Штрихкод */
+        .id-barcode {
+            margin: 16px 0 4px;
+            height: 34px;
+            background: repeating-linear-gradient(90deg,
+                var(--acc) 0 2px, transparent 2px 5px,
+                var(--acc) 5px 8px, transparent 8px 12px,
+                var(--acc) 12px 13px, transparent 13px 19px);
+            opacity: 0.85;
+        }
+
+        .id-nick {
+            margin-top: 10px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--acc);
+        }
+        .id-name {
+            margin: 4px 0 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 30px;
+            line-height: 1.12;
+            letter-spacing: 1px;
+            color: #FFF6E0;
+            text-transform: uppercase;
+            text-shadow: 0 0 14px var(--acc-glow);
+        }
+        .id-role {
+            margin-top: 10px;
+            font-size: 12.5px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.75);
+        }
+        .id-desc {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: rgba(235, 235, 245, 0.82);
+        }
+
+        .id-link {
+            margin-top: auto;
+            align-self: flex-start;
+            padding: 9px 20px;
+            border: 1px solid var(--acc-soft);
+            border-radius: 3px;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--acc);
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .id-link:hover {
+            background: var(--acc);
+            color: #0B0C10;
+        }
+
+        /* Вертикальная надпись на кромке, как в референсе */
+        .id-side {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            writing-mode: vertical-rl;
+            font-size: 9px;
+            letter-spacing: 5px;
+            color: var(--acc);
+            opacity: 0.55;
+        }
+
+        /* ---------- Цвета карточек ---------- */
+        .card-blue {
+            --acc: #58C6F0;
+            --acc-soft: rgba(88, 198, 240, 0.5);
+            --acc-glow: rgba(88, 198, 240, 0.35);
+            --art: url('img/contacts/momoi.png');
+        }
+        .card-red {
+            --acc: #FF4F53;
+            --acc-soft: rgba(255, 79, 83, 0.5);
+            --acc-glow: rgba(255, 79, 83, 0.35);
+            --art: url('img/contacts/shuzo.png');
+        }
+        .card-purple {
+            --acc: #B07BFF;
+            --acc-soft: rgba(176, 123, 255, 0.5);
+            --acc-glow: rgba(176, 123, 255, 0.35);
+            --art: url('img/contacts/project.png');
+        }
+
+
+        footer {
+            margin-top: 70px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(232, 197, 90, 0.15);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: rgba(235, 235, 245, 0.4);
+        }
+
+        @media (max-width: 720px) {
+            h1 { font-size: 30px; }
+            .id-card { flex-direction: column; }
+            .id-art {
+                flex: none;
+                min-height: 240px;
+                background:
+                    linear-gradient(0deg, rgba(13, 13, 16, 0.95) 0%, rgba(13, 13, 16, 0) 60%),
+                    var(--art) center 20% / cover no-repeat;
+            }
+            .id-side { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <a class="crumb" href="index.html">← НА КАРТУ</a>
+            <h1>Контакты</h1>
+            <p class="subtitle">Администрация проекта · по всем вопросам</p>
+        </header>
+
+        <!-- Момои Сацуки -->
+        <div class="id-card card-blue">
+            <div class="id-art"></div>
+            <div class="id-info">
+                <div class="id-topline">GRAN TURISMO <span class="id-stars">✦ ✦ ✦</span></div>
+                <div class="id-barcode"></div>
+                <div class="id-nick">ЗВЁЗДОЧКА СЕВЕРА</div>
+                <h2 class="id-name">Момои<br>Сацуки</h2>
+                <div class="id-role">ВЛАДЕЛЕЦ РОЛЕВОЙ · ГЛАВНЫЙ АДМИНИСТРАТОР</div>
+                <div class="id-desc">
+                    Лоровед проекта: по вопросам сюжета и мира лучше обращаться к ней.
+                    Также занимается приёмом анкет.
+                </div>
+                <a class="id-link" href="https://vk.ru/hinasakamaki" target="_blank">СТРАНИЦА ВКОНТАКТЕ</a>
+            </div>
+            <div class="id-side">CHARACTER · CHECK</div>
+        </div>
+
+        <!-- Ниджимура Шузо -->
+        <div class="id-card card-red">
+            <div class="id-art"></div>
+            <div class="id-info">
+                <div class="id-topline">GRAN TURISMO <span class="id-stars">✦ ✦ ✦</span></div>
+                <div class="id-barcode"></div>
+                <div class="id-nick">ОТЕЦ ЮГА</div>
+                <h2 class="id-name">Ниджимура<br>Шузо</h2>
+                <div class="id-role">ГЛАВНЫЙ ГМ · АДМИНИСТРАТОР</div>
+                <div class="id-desc">
+                    Отвечает за поиск новичков и ведёт ГМ-посты для игроков.
+                </div>
+                <a class="id-link" href="https://vk.ru/dale_11037" target="_blank">СТРАНИЦА ВКОНТАКТЕ</a>
+            </div>
+            <div class="id-side">CHARACTER · CHECK</div>
+        </div>
+
+        <!-- Общая страница проекта -->
+        <div class="id-card card-purple">
+            <div class="id-art"></div>
+            <div class="id-info">
+                <div class="id-topline">GRAN TURISMO <span class="id-stars">✦ ✦ ✦</span></div>
+                <div class="id-barcode"></div>
+                <div class="id-nick">ПРОЕКТ</div>
+                <h2 class="id-name">Общая<br>страница</h2>
+                <div class="id-role">ОБЩАЯ СТРАНИЦА АДМИНИСТРАЦИИ</div>
+                <div class="id-desc">
+                    Написать сюда можно по любому вопросу — ответит тот из админов,
+                    кто освободился первым.
+                </div>
+                <a class="id-link" href="https://vk.ru/gt_rplay" target="_blank">ПЕРЕЙТИ НА СТРАНИЦУ</a>
+            </div>
+            <div class="id-side">CHARACTER · CHECK</div>
+        </div>
+
+        <footer>GRAN TURISMO · КОНТАКТЫ</footer>
+
+    </div>
+</body>
+</html>

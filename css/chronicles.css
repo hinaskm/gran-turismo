@@ -1,0 +1,521 @@
+/* Хроники сезона: вкладки слева, лента по центру, искра-ползунок и отражение */
+
+.chr-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #101319 0%, #1A2030 100%);
+    color: #EDEDED;
+}
+
+/* Шапка: «на карту» в левом углу, заголовок по центру */
+.chr-header {
+    position: relative;
+    padding: 26px 28px 0;
+    text-align: center;
+}
+
+.chr-back {
+    position: absolute;
+    left: 28px;
+    top: 26px;
+    color: rgba(240, 240, 240, 0.65);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+}
+.chr-back:hover { color: #FFFFFF; }
+
+.chr-title {
+    margin: 14px 0 6px;
+    font-size: 42px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 0 18px rgba(255, 62, 154, 0.55), 0 0 46px rgba(255, 62, 154, 0.25);
+}
+
+.chr-sub {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: rgba(240, 240, 240, 0.55);
+}
+
+/* Основная область */
+.chr-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* Вкладки: лёгкие надписи у левого края, по середине высоты */
+.chr-tabs {
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.chr-tab {
+    padding: 4px 2px;
+    background: none;
+    border: none;
+    color: rgba(240, 240, 240, 0.45);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+.chr-tab:hover { color: rgba(255, 255, 255, 0.85); }
+.chr-tab.is-active {
+    color: #FFFFFF;
+    text-shadow: 0 0 12px rgba(255, 62, 154, 0.7);
+}
+
+/* Карусель */
+.chr-carousel {
+    flex: 1;
+    min-width: 0;
+}
+
+.chr-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 12px 64px 0 12px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    cursor: grab;
+}
+.chr-track::-webkit-scrollbar { display: none; }
+.chr-track.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+}
+.chr-track.is-dragging a { pointer-events: none; }
+.chr-track [hidden] { display: none !important; }
+.chr-track.is-wheeling {
+    scroll-snap-type: none;
+}
+
+/* Карточка: светлая плашка */
+.ch-card {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 250px;
+    background: #F2F2F2;
+    color: #17181C;
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: transform 0.25s ease, box-shadow 0.35s ease;
+}
+a.ch-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 0 0 1px rgba(255, 143, 192, 0.9),
+        0 0 14px rgba(255, 62, 154, 0.55),
+        0 0 34px rgba(255, 62, 154, 0.25);
+}
+
+/* Белый клин в правом верхнем углу — под номер главы */
+.ch-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: 110px;
+    height: 96px;
+    background: #F2F2F2;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.ch-num {
+    position: absolute;
+    top: 4px;
+    right: 16px;
+    z-index: 3;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #17181C;
+}
+
+.ch-art {
+    display: block;
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    clip-path: polygon(0 0, calc(100% - 110px) 0, 100% 96px, 100% 100%, 0 100%);
+}
+
+.ch-art--none { background: linear-gradient(135deg, #2A3140 0%, #171B24 100%); }
+
+.ch-art::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 46px;
+    width: 26px;
+    height: 14px;
+    background: var(--accent-main, #FF3E9A);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    box-shadow: 0 0 10px rgba(255, 62, 154, 0.9), 0 0 22px rgba(255, 62, 154, 0.5);
+    filter: drop-shadow(0 0 6px rgba(255, 62, 154, 0.8));
+}
+
+
+/* Подпись главы: крупная, во весь низ плашки */
+.ch-card .ch-caption {
+    display: block;
+    padding: 8px 12px 12px;
+}
+.ch-card .ch-name {
+    display: block;
+    font-family: "Unbounded", sans-serif !important;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-align: right;
+    color: #17181C;
+}
+.ch-card .ch-sub {
+    display: block;
+    margin: 5px 0 0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-align: left;
+    color: #55585F;
+}
+
+
+
+/* Разделитель между главами: тёмная плашка с неоновой рамкой */
+.ch-divider {
+    flex: 0 0 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    background: linear-gradient(160deg, #14181F 0%, #1B2029 100%);
+    border: 1px solid rgba(255, 62, 154, 0.55);
+    box-shadow: inset 0 0 22px rgba(255, 62, 154, 0.12), 0 0 14px rgba(255, 62, 154, 0.35);
+    scroll-snap-align: start;
+    cursor: default;
+}
+.ch-divider-line {
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 62, 154, 0.7);
+    box-shadow: 0 0 6px rgba(255, 62, 154, 0.8);
+}
+.ch-divider-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #FF8FC0;
+    text-shadow: 0 0 10px rgba(255, 62, 154, 0.8);
+}
+.ch-divider-note {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(240, 240, 240, 0.55);
+}
+
+
+/* Эпизод под замком: затемнение + диагональная черта */
+.ch-card.is-locked { cursor: default; }
+.ch-card.is-locked .ch-art--none {
+    background: linear-gradient(135deg, #1B1F28 0%, #101217 100%);
+    filter: brightness(0.75);
+}
+.ch-card.is-locked .ch-art::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -12%;
+    width: 124%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+    transform: rotate(-32deg);
+}
+.ch-card.is-locked::before { opacity: 0.9; }
+.ch-card.is-locked .ch-num { color: #55585F; }
+.ch-lock {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    z-index: 3;
+    font-size: 34px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Линия хроник: розовая нить как на главной, капсула-ползунок, стрелочки */
+.chr-lightning {
+    position: relative;
+    margin: 24px 40px 0 12px;
+    height: 22px;
+    cursor: pointer;
+    touch-action: none;
+}
+.chr-lightning::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    background: var(--accent-main, #FF3E9A);
+    opacity: 0.45;
+    box-shadow: 0 0 8px rgba(255, 62, 154, 0.5);
+}
+.chr-thumb {
+    position: absolute;
+    top: 50%;
+    left: 28px;
+    width: 72px;
+    height: 5px;
+    transform: translate(0%, -50%);
+    border-radius: 4px;
+    background: #FF8FC0;
+    box-shadow: 0 0 10px rgba(255, 62, 154, 0.9);
+    transition: box-shadow 0.2s ease;
+}
+
+.chr-lightning:active .chr-thumb {
+    box-shadow: 0 0 18px rgba(255, 143, 192, 1);
+}
+.chr-lt-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    color: rgba(255, 143, 192, 0.7);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease;
+}
+.chr-lt-arrow:hover { color: #FF8FC0; }
+.chr-lt-prev { left: 0; }
+.chr-lt-next { right: 0; }
+
+
+/* Отражение плашек под линией: перевёрнутая копия ленты */
+.chr-mirror {
+    height: 120px;
+    overflow: hidden;
+    margin: 0 64px 0 12px;
+    opacity: 0.32;
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+}
+.chr-mirror-inner {
+    display: flex;
+    gap: 24px;
+    padding: 12px 64px 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    transform: scaleY(-1);
+}
+.chr-mirror-inner::-webkit-scrollbar { display: none; }
+.chr-mirror-inner [hidden] { display: none !important; }
+.chr-mirror-inner .ch-card { pointer-events: none; }
+
+/* Пустая вкладка ивентов */
+.chr-empty {
+    flex: 0 0 60vw;
+    align-self: center;
+    padding: 60px 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.25);
+    text-align: center;
+    color: rgba(240, 240, 240, 0.6);
+}
+
+/* Мобильная раскладка */
+@media (max-width: 640px) {
+    .chr-title { font-size: 28px; }
+    .chr-back { position: static; display: inline-block; }
+    .chr-main { flex-direction: column; align-items: stretch; }
+    .chr-tabs {
+        flex: initial;
+        flex-direction: row;
+        justify-content: center;
+        gap: 28px;
+        padding: 16px 0 4px;
+    }
+    .chr-tab { text-align: center; }
+    .chr-track { padding: 12px 20px 0; }
+    .chr-lightning { margin: 24px 16px 0; }
+    .chr-mirror { margin: 0 20px; height: 80px; }
+    .chr-mirror-inner { padding: 12px 20px 0; }
+    .chr-empty { flex: 0 0 82vw; }
+}
+
+/* Страница эпизода (chronicles/ch-XX.html) */
+.ep {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+}
+.ep-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(240, 240, 240, 0.7);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+}
+.ep-back:hover { color: #FFFFFF; }
+
+.ep-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 28px 0 6px;
+}
+.ep-num {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--accent-main, #FF3E9A);
+}
+.ep-title { margin: 0; font-size: 26px; }
+.ep-sub {
+    margin: 0 0 20px 68px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(240, 240, 240, 0.5);
+}
+.ep-quote {
+    margin: 20px 0;
+    padding: 8px 16px;
+    border-left: 3px solid var(--accent-main, #FF3E9A);
+    font-style: italic;
+    color: rgba(240, 240, 240, 0.75);
+}
+.ep-post { line-height: 1.7; }
+
+/* Гонщики в тексте и плашки-анкеты — цвета из классов .b-* (cards.css) */
+.ep-post .ep-racer {
+    font-weight: 600;
+    text-shadow: 0 0 8px color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.ep-racers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+.ep-racer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid;
+    background: rgba(255, 255, 255, 0.03);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.ep-racer-tag:hover {
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 12px currentColor;
+    transform: translateY(-2px);
+}
+.ep-racer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+}
+
+/* Разделитель дат внутри главы */
+.ep-date {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--accent-main, #FF3E9A);
+}
+.ep-date::before,
+.ep-date::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 62, 154, 0.45);
+}
+/* Переключатель событий внутри главы */
+.ep-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 28px 0;
+    scroll-margin-top: 16px;
+}
+.ep-tab {
+    flex: 1;
+    padding: 12px 16px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    color: #EAEAEA;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.ep-tab:hover {
+    border-color: var(--accent-main, #FF3E9A);
+    color: #fff;
+}
+.ep-tab.is-active {
+    border-color: var(--accent-main, #FF3E9A);
+    background: rgba(255, 62, 154, 0.12);
+    color: var(--accent-main, #FF3E9A);
+}
+.ep-tab-panel[hidden] { display: none !important; }
+/* Смена ракурса внутри общего поста */
+.ep-pov {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+.ep-pov::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}

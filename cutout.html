@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Вырезание персонажа</title>
+<style>
+    body { background:#0B0C10; color:#EDEDF2; font-family:'Jura',sans-serif;
+           margin:0; padding:24px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+    #drop { border:2px dashed #4FC3FF; border-radius:12px; padding:28px 48px;
+            text-align:center; cursor:pointer; letter-spacing:1px; }
+    .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;
+           font-size:14px; letter-spacing:.5px; }
+    button, .mode { background:#4FC3FF; color:#06121c; border:0; border-radius:8px;
+                    padding:8px 16px; font-size:14px; cursor:pointer; }
+    .mode { background:#2a2f3a; color:#EDEDF2; }
+    .mode.active { background:#fff; }
+    canvas { max-width:min(92vw,900px); max-height:68vh; border:1px solid rgba(79,195,255,.3);
+             background:repeating-conic-gradient(#1a1d26 0 25%,#22252f 0 50%) 0 0/20px 20px;
+             cursor:crosshair; }
+    input[type=range] { width:110px; }
+</style>
+</head>
+<body>
+    <div id="drop">Перетащи арт с персонажем<br>или кликни и выбери файл</div>
+    <div class="bar">
+        <button class="mode active" id="m-wand">🪄 Палочка</button>
+        <button class="mode" id="m-erase">Ластик</button>
+        <button class="mode" id="m-fill">Кисть-возврат</button>
+        <label>Допуск <input type="range" id="tol" min="5" max="150" value="40"> <span id="tolv">40</span></label>
+        <label>Размер <input type="range" id="size" min="5" max="120" value="40"></label>
+        <button id="edges">Убрать фон от краёв</button>
+        <button id="undo">Отменить</button>
+        <button id="reset">Вернуть всё</button>
+        <button id="save" style="display:none">Скачать PNG</button>
+    </div>
+    <canvas id="cv"></canvas>
+
+<script>
+const drop = document.getElementById('drop'),
+      cv   = document.getElementById('cv'),
+      ctx  = cv.getContext('2d', { willReadFrequently: true }),
+      tolEl = document.getElementById('tol'), tolV = document.getElementById('tolv'),
+      sizeEl = document.getElementById('size'),
+      saveBtn = document.getElementById('save');
+let orig = null, undoStack = [], mode = 'wand', down = false;
+
+tolEl.oninput = () => tolV.textContent = tolEl.value;
+
+drop.onclick = () => {
+    const i = document.createElement('input');
+    i.type = 'file'; i.accept = 'image/png,image/jpeg,image/webp';
+    i.onchange = () => load(i.files[0]); i.click();
+};
+drop.ondragover = e => e.preventDefault();
+drop.ondrop = e => { e.preventDefault(); load(e.dataTransfer.files[0]); };
+
+function load(f) {
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => start(im); im.src = r.result; };
+    r.readAsDataURL(f);
+}
+
+function start(im) {
+    const MAX = 1800, k = Math.min(1, MAX / Math.max(im.width, im.height));
+    cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+    ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    orig = ctx.getImageData(0, 0, cv.width, cv.height);
+    undoStack = []; saveBtn.style.display = 'block';
+    drop.style.display = 'none';
+}
+
+function pushUndo() {
+    undoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+    if (undoStack.length > 15) undoStack.shift();
+}
+
+/* затопление: сеет от заданных пикселей, цвет «якоря» тянется вместе с волной,
+   поэтому градиентные фоны тоже поддаются */
+function flood(seeds, tol) {
+    const w = cv.width, h = cv.height,
+          d = ctx.getImageData(0, 0, w, h), p = d.data,
+          t2 = tol * tol * 3,
+          sr = new Float32Array(w * h), sg = new Float32Array(w * h), sb = new Float32Array(w * h),
+          seen = new Uint8Array(w * h), q = [];
+    const pushSeed = idx => {
+        if (seen[idx]) return;
+        const i = idx * 4;
+        if (p[i + 3] === 0) return;
+        seen[idx] = 1; sr[idx] = p[i]; sg[idx] = p[i + 1]; sb[idx] = p[i + 2]; q.push(idx);
+    };
+    seeds.forEach(pushSeed);
+    while (q.length) {
+        const idx = q.pop(), i = idx * 4;
+        if (p[i + 3] === 0) continue;
+        const dr = p[i] - sr[idx], dg = p[i + 1] - sg[idx], db = p[i + 2] - sb[idx];
+        if (dr * dr + dg * dg + db * db > t2) continue;
+        p[i + 3] = 0;
+        const x = idx % w, y = (idx / w) | 0, nb = [];
+        if (x > 0) nb.push(idx - 1);
+        if (x < w - 1) nb.push(idx + 1);
+        if (y > 0) nb.push(idx - w);
+        if (y < h - 1) nb.push(idx + w);
+        for (const n of nb) if (!seen[n]) {
+            seen[n] = 1; sr[n] = sr[idx]; sg[n] = sg[idx]; sb[n] = sb[idx]; q.push(n);
+        }
+    }
+    ctx.putImageData(d, 0, 0);
+}
+
+/* смягчение края: пиксели рядом с прозрачными становятся полупрозрачными */
+function feather() {
+    const w = cv.width, h = cv.height,
+          d = ctx.getImageData(0, 0, w, h), p = d.data,
+          src = new Uint8ClampedArray(p);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        if (src[i + 3] < 10) continue;
+        let nT = 0;
+        if (x > 0 && src[i - 4 + 3] < 10) nT++;
+        if (x < w - 1 && src[i + 4 + 3] < 10) nT++;
+        if (y > 0 && src[i - w * 4 + 3] < 10) nT++;
+        if (y < h - 1 && src[i + w * 4 + 3] < 10) nT++;
+        if (nT) p[i + 3] = Math.min(p[i + 3], 170);
+    }
+    ctx.putImageData(d, 0, 0);
+}
+
+function brush(cx, cy, rad, erase) {
+    const w = cv.width, h = cv.height,
+          d = ctx.getImageData(0, 0, w, h), p = d.data, o = orig.data;
+    for (let y = Math.max(0, cy - rad); y < Math.min(h, cy + rad); y++)
+        for (let x = Math.max(0, cx - rad); x < Math.min(w, cx + rad); x++) {
+            const dist = Math.hypot(x - cx, y - cy);
+            if (dist > rad) continue;
+            const i = (y * w + x) * 4,
+                  f = dist < rad * 0.7 ? 1 : 1 - (dist - rad * 0.7) / (rad * 0.3);
+            if (erase) p[i + 3] = Math.round(p[i + 3] * (1 - f));
+            else { // возврат из оригинала
+                p[i] = o[i]; p[i + 1] = o[i + 1]; p[i + 2] = o[i + 2];
+                p[i + 3] = Math.max(p[i + 3], Math.round(o[i + 3] * f));
+            }
+        }
+    ctx.putImageData(d, 0, 0);
+}
+
+function pos(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: Math.round((e.clientX - r.left) * cv.width / r.width),
+             y: Math.round((e.clientY - r.top) * cv.height / r.height) };
+}
+
+cv.addEventListener('pointerdown', e => {
+    const { x, y } = pos(e);
+    down = true; pushUndo();
+    if (mode === 'wand') { flood([y * cv.width + x], +tolEl.value); feather(); }
+    else stroke(x, y);
+});
+cv.addEventListener('pointermove', e => { if (down && mode !== 'wand') { const { x, y } = pos(e); stroke(x, y); } });
+window.addEventListener('pointerup', () => down = false);
+
+function stroke(x, y) { brush(x, y, +sizeEl.value, mode === 'erase'); }
+
+/* кнопки режимов */
+const modes = { 'm-wand': 'wand', 'm-erase': 'erase', 'm-fill': 'fill' };
+for (const id in modes) {
+    document.getElementById(id).onclick = function () {
+        mode = modes[id];
+        document.querySelectorAll('.mode').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    };
+}
+
+/* фон от краёв: засеваем весь периметр */
+document.getElementById('edges').onclick = () => {
+    if (!orig) return;
+    pushUndo();
+    const w = cv.width, h = cv.height, seeds = [];
+    for (let x = 0; x < w; x++) { seeds.push(x); seeds.push((h - 1) * w + x); }
+    for (let y = 0; y < h; y++) { seeds.push(y * w); seeds.push(y * w + w - 1); }
+    flood(seeds, +tolEl.value);
+    feather();
+};
+
+document.getElementById('undo').onclick = () => {
+    if (undoStack.length) ctx.putImageData(undoStack.pop(), 0, 0);
+};
+document.getElementById('reset').onclick = () => { if (orig) ctx.putImageData(orig, 0, 0); };
+saveBtn.onclick = () => {
+    const a = document.createElement('a');
+    a.download = 'char.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+};
+</script>
+</body>
+</html>

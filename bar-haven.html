@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бар «Haven» · Запад — Gran Turismo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Jura:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0B0C10;
+            color: #EDEDF2;
+            font-family: 'Jura', sans-serif;
+        }
+        .bh-hero {
+            position: relative;
+            height: 44vh;
+            min-height: 300px;
+            background: url('img/places/haven-1.jpg') center 45% / cover no-repeat;
+        }
+        .bh-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,12,16,0.35) 0%, rgba(11,12,16,0.1) 40%, rgba(11,12,16,1) 100%);
+        }
+        .bh-title { position: absolute; left: 30px; bottom: 26px; z-index: 2; }
+        .bh-title small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: rgba(235, 235, 245, 0.55);
+            margin-bottom: 8px;
+        }
+        .bh-title h1 {
+            margin: 0;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: clamp(24px, 4.5vw, 40px);
+            letter-spacing: 2px;
+            color: #E8C55A;
+            text-shadow: 0 0 16px rgba(232, 197, 90, 0.35);
+        }
+        .bh-wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+        .bh-lead {
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.85);
+            border-left: 2px solid #E8C55A;
+            padding-left: 20px;
+            margin: 0 0 40px;
+        }
+        .bh-body p {
+            font-size: 15.5px;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(235, 235, 245, 0.75);
+            margin: 0 0 18px;
+        }
+        .bh-gal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 36px 0;
+        }
+        .bh-gal img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: zoom-in;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .bh-gal img:hover { transform: translateY(-3px); opacity: 0.92; }
+        .bh-owner {
+            border: 1px solid rgba(235, 235, 245, 0.14);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin: 44px 0 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .bh-owner h3 {
+            margin: 0 0 6px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .bh-owner p {
+            margin: 0 0 10px;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: rgba(235, 235, 245, 0.7);
+        }
+        .bh-fact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+            font-size: 12.5px;
+            letter-spacing: 1px;
+            color: rgba(235, 235, 245, 0.45);
+        }
+        .bh-fact span b { color: rgba(235, 235, 245, 0.75); font-weight: 500; }
+        .bh-back {
+            display: inline-block;
+            margin-top: 40px;
+            font-size: 14px;
+            color: rgba(235, 235, 245, 0.45);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(235, 235, 245, 0.45);
+        }
+        .bh-back:hover { color: #EDEDF2; }
+        .bh-lightbox {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(4, 5, 9, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        .bh-lightbox.is-open { display: flex; }
+        .bh-lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 4px; }
+        @media (max-width: 640px) {
+            .bh-title { left: 16px; right: 16px; }
+            .bh-gal { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bh-hero">
+        <div class="bh-title">
+            <small>ЗАПАД</small>
+            <h1>Бар «Haven»</h1>
+        </div>
+    </header>
+
+    <main class="bh-wrap">
+
+        <p class="bh-lead">Тихая молчаливая гавань для тех, кто ищет покой среди хаоса
+            мегаполиса. Вывеска едва заметна днём — но сияет в ночи.</p>
+
+        <div class="bh-body">
+            <p>Спрятанный на узкой, почти неосвещённой улочке западного района, где город
+                устал от суеты и шумных голосов, бар «Haven» — не просто место, а тихая
+                молчаливая гавань для тех, кто ищет покой среди хаоса мегаполиса. Его
+                вывеска едва заметна днём, но сияет в ночи: каменная кладка, аккуратные
+                буквы, мягкое янтарное свечение за мутноватым стеклом, приглашающее войти
+                без лишних вопросов.</p>
+            <p>Внутри царит тепло и умиротворение: стены из обнажённого кирпича,
+                гладко-потёртая мебель цвета крепкого кофе, мягкие диваны с шероховатой
+                обивкой и тёплый свет от ламп под потолком, где расплывается тень от джазовых
+                саксофонов на пластинках. Всё здесь словно просит задержаться, послушать,
+                как медленно капает время в гранёных стаканах, и выдохнуть, наконец, все
+                тревоги, принесённые с улицы.</p>
+
+            <div class="bh-gal">
+                <img src="img/places/haven-2.jpg" alt="Зал бара">
+                <img src="img/places/haven-3.jpg" alt="Барная стойка">
+            </div>
+
+            <p>«Haven» наполнен запахом древесины и лёгкой горечью кофе, с нотами цитруса
+                в бокалах и пряной сладостью выпечки, которую Ханамаки изредка печёт сам.
+                Здесь говорят негромко; каждое слово, произнесённое за стойкой или
+                в полусумраке угловых столиков, звучит искренне и мягко, а иногда —
+                растворяется в тишине, не требуя ответа.</p>
+
+            <div class="bh-gal">
+                <img src="img/places/haven-4.jpg" alt="Угловые столики">
+            </div>
+
+            <p>Это бар, куда приходят спрятаться от мира, укутаться в музыку и мягкий
+                полумрак, найти свой островок среди жизненного шторма. «Haven» не обещает
+                помочь забыть прошлое или изменить будущее — но здесь любой получает немного
+                заботы, чашку крепкого кофе или терпкого рома и лёгкое, тихое чувство:
+                сегодня можно просто быть.</p>
+            <p>Здесь молчание — это тоже беседа, а одиночество, разделённое с другими,
+                становится домом.</p>
+        </div>
+
+        <div class="bh-owner">
+            <h3>Velvet</h3>
+            <p>Западный гонщик и владелец «Haven». Хозяин тихой гавани у границы —
+                той самой, в которую не оставляют входных вопросов никому.</p>
+            <div class="bh-fact">
+                <span>район: <b>Запад</b></span>
+                <span>принадлежность: <b>Шаманы</b></span>
+                <span>атмосфера: <b>джаз, кирпич, ром</b></span>
+            </div>
+        </div>
+
+        <a class="bh-back" href="index.html">← Вернуться на карту</a>
+
+    </main>
+
+    <div class="bh-lightbox"><img src="" alt=""></div>
+
+    <script>
+        (function () {
+            const lb = document.querySelector('.bh-lightbox');
+            const lbImg = lb.querySelector('img');
+            document.querySelectorAll('.bh-gal img').forEach(img => {
+                img.addEventListener('click', () => {
+                    lbImg.src = img.currentSrc || img.src;
+                    lb.classList.add('is-open');
+                });
+            });
+            lb.addEventListener('click', () => {
+                lb.classList.remove('is-open');
+                lbImg.src = '';
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && lb.classList.contains('is-open')) {
+                    lb.classList.remove('is-open');
+                    lbImg.src = '';
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
